@@ -172,6 +172,26 @@ Maynard (TT/Lau) no pueden afinarse de `ω ≪ log k` a `ω ≤ B·log k/loglog 
   débiles sobre #1203 (F(n)≥1, densidad uno, reducción condicional) — documentado en README como
   "Trabajo relacionado" por transparencia; no afecta la validez de este resultado.
 
+## Revisión adversarial — ronda 3 (ejecutada 2026-12-26, dos subagentes independientes en paralelo, ciegos al veredicto y entre sí, y sin conocer el veredicto de las rondas 1–2)
+- Subagente A (lógico-textual): repitió los 10 puntos críticos del documento verificando cada cita externa
+  contra la fuente primaria (erdosproblems.com, erdosproblemaday.com, repo Lean `formal-conjectures`,
+  Wikipedia/Lehmer 1964 sobre Størmer, HTML real de arXiv:2512.01739v2, abstract real de arXiv:2604.15042).
+  Veredicto: sin errores reales. Único hallazgo: el Lema 2.2 presenta "max_r r·g(P_r)=9g(P_9)" con "∎"
+  como si estuviera probado para TODO r≥1, pero el documento solo lo verifica numéricamente hasta r≈80
+  (el subagente lo extendió él mismo, inline, hasta r=148.933 sin contraejemplo, pero sin cota analítica
+  de cola). Confirma explícitamente que esto no afecta Teorema 1 ni Teorema 2.
+- Subagente B (numérico, código escrito desde cero, sin tocar `experiments/` ni `subagent_reviews/`):
+  criba densa sobre 3×10⁸ enteros, enumeración exhaustiva de los 2²⁷−1 subconjuntos de los primeros 27
+  primos, y verificación por factorización exacta en 115 muestras de n (hasta 10¹⁵). Cero contraejemplos
+  a ninguna cifra citada en el documento; confirmó el mismo gap de rigor del Lema 2.2 encontrado por A.
+- Corrección aplicada: `proof/proof.md` reformula el Lema 2.2 y el enunciado del Teorema 2 para no
+  reclamar más de lo probado — la igualdad "= 9g(P₉)" (resp. "= 7g(2P₆+15)") queda restringida
+  explícitamente al rango numéricamente comprobado (extendido ahora, con dos scripts nuevos desde cero,
+  a r/j ≤ 155.805 — ver `subagent_reviews/round3_lemma22_tail/`), con una nota de rigor que explica
+  exactamente qué falta (una cota analítica de cola tipo Rosser–Schoenfeld/Dusart) y por qué es
+  inofensivo: los Teoremas 1 y 2 solo usan r=9/j=6 como elección fija y válida, nunca como óptimo global.
+- Sin objeciones abiertas tras la corrección.
+
 ## Referencias
 - Problema: https://www.erdosproblems.com/1203
 - Erdős [Er80] p.107 (fuente original citada por erdosproblems.com)
@@ -186,6 +206,6 @@ Maynard (TT/Lau) no pueden afinarse de `ω ≪ log k` a `ω ≤ B·log k/loglog 
 - Público: https://github.com/rafarq/erdos-1203-partial (creado y sincronizado).
 
 ## Envío
-- Listo para enviar. Ronda 2 de revisión adversarial (2026-12-26) completada sin objeciones abiertas
-  tras corregir el gap de precisión del Teorema 1 (ver sección arriba). Se envía por
+- Listo para enviar. Ronda 3 de revisión adversarial (2026-12-26) completada sin objeciones abiertas
+  tras corregir el hueco de rigor del Lema 2.2/Teorema 2 (ver sección arriba). Se envía por
   https://erdosproblemaday.com/submit firmado como Rafael Antonio Roa Hernández (rafaroah@me.com).

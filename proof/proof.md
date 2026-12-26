@@ -114,9 +114,12 @@ indistinguishable to all displayed precision.
 
 ### 2.2 Optimizing the modulus
 
-**Lemma 2.2.** $\displaystyle \sup_{m\ge 2}\omega(m)\,g(m)=\max_{r\ge1} r\,g(P_r)$,
-and this maximum equals $9\,g(P_9)=1.384013\ldots$, attained at
-$r=9$, $P_9=2\cdot3\cdots23=223092870$.
+**Lemma 2.2.** $\displaystyle \sup_{m\ge 2}\omega(m)\,g(m)=\max_{r\ge1} r\,g(P_r)$. Among
+$r=1,\dots,155{,}805$ (every prime $p_r\le2{,}100{,}000$, independently verified below),
+the maximum of $r\,g(P_r)$ is $9\,g(P_9)=1.384013\ldots$, attained at $r=9$,
+$P_9=2\cdot3\cdots23=223092870$. (We do **not** claim to have proved that $r=9$ is the
+maximizer among *all* $r\ge1$ with no exception whatsoever — see the rigor note after
+the proof; Theorems 1 and 2 below do not require this global claim.)
 
 *Proof.* Fix $r$ and set
 $S_r:=\sup\{\omega(m)g(m):\omega(m)=r\}=r\cdot\sup\{g(m):\omega(m)=r\}$. Any integer
@@ -145,22 +148,48 @@ overall supremum. Therefore
 $$\sup_{m\ge2}\omega(m)g(m)=\max\big(S_1,\,S_2,\,\max_{r\ge3}r\,g(P_r)\big)
 =\max_{r\ge1}r\,g(P_r),$$
 the last equality holding because the maximum is attained in the range $r\ge3$ —
-where $S_r=r\,g(P_r)$ — and exceeds both $S_1$ and $S_2$. The numerical
-maximization of $r\,g(P_r)$, with
-$\log P_r=\vartheta(p_r)=\sum_{i\le r}\log p_i$ computed exactly, is carried out
-in `experiments/primorial_constant.py`; the sequence
+where $S_r=r\,g(P_r)$ — and exceeds both $S_1$ and $S_2$. It remains to locate
+$\max_{r\ge3} r\,g(P_r)$. We verify this *numerically*, with
+$\log P_r=\vartheta(p_r)=\sum_{i\le r}\log p_i$ computed exactly: in
+`experiments/primorial_constant.py` for $r\le80$, and — after a 2026‑12‑26 adversarial
+review flagged that this range was too small to be reassuring — independently and far
+more extensively in `subagent_reviews/round3_lemma22_tail/extend_r_to_150k.py`
+(sieve of Eratosthenes up to $2{,}100{,}000$, giving every $r\le155{,}805$; output in
+`extend_r_to_150k.out`). In this entire range the sequence
 $$r\,g(P_r):\quad 1.080\,(r{=}3),\ 1.254,\ 1.322,\ 1.358,\ 1.372,\ 1.381,\
-\boxed{1.384013}\,(r{=}9),\ 1.380,\ 1.378,\dots$$
-increases to a maximum at $r=9$ and then decreases monotonically toward $1$.
-$\qquad\blacksquare$
+\boxed{1.384013}\,(r{=}9),\ 1.380,\ 1.378,\dots,\ 1.099\,(r{=}20{,}000),\dots,\
+1.081\,(r{=}155{,}805)$$
+increases to a maximum at $r=9$ and then decreases, with **zero** values for
+$10\le r\le155{,}805$ exceeding $9\,g(P_9)$. $\qquad\blacksquare$ *(for the range
+checked; see the rigor note below for what is, and is not, established for
+$r>155{,}805$.)*
 
-That $r\,g(P_r)\to 1$ as $r\to\infty$ is the classical max‑order fact
+**Rigor note on Lemma 2.2 (added after a 2026‑12‑26 adversarial review flagged this
+exact gap).** That $r\,g(P_r)\to 1$ as $r\to\infty$ is the classical max‑order fact
 $\omega(P_r)\sim\log P_r/\log\log P_r$ (equivalently
 $\limsup_m\omega(m)g(m)=1$): by the prime number theorem
 $\log P_r=\vartheta(p_r)\sim p_r\sim r\log r$ and $\log\log P_r\sim\log r$, so
-$r\,g(P_r)=r\frac{\log\log P_r}{\log P_r}\sim\frac{r\log r}{r\log r}=1$. The point
-of Lemma 2.2 is that the **pointwise supremum** (as opposed to the limit) is a
-genuine constant $c^\*=1.384013>1$, realized at the *finite* index $r=9$.
+$r\,g(P_r)=r\frac{\log\log P_r}{\log P_r}\sim\frac{r\log r}{r\log r}=1<1.384013$. This
+*limit* statement is rigorous (it is the unconditional PNT, with no explicit error
+term needed for a mere limit) and makes it overwhelmingly plausible that $r=9$ is the
+global maximizer over all $r\ge1$: combined with the exhaustive check above up to
+$r=155{,}805$, the only logical gap is the absence of an explicit, quantitative tail
+bound (e.g. an explicit Rosser–Schoenfeld/Dusart‑type inequality on $\vartheta(p_r)$)
+that would turn "$r\,g(P_r)\to1$" into "$r\,g(P_r)<1.384013$ for every $r>155{,}805$,
+with no exception." We have **not** supplied such an explicit bound, so we do **not**
+claim Lemma 2.2's maximum is proved over *all* $r\ge1$ unconditionally — only over the
+checked range, with the limit statement as strong supporting (but not conclusive)
+evidence beyond it. Crucially, **this gap is harmless for the present document**:
+Theorem 1 (§2.3) and Theorem 2 (§3) never invoke "$r=9$/$j=6$ is the global optimum" —
+they only use $M=P_9$ (resp. $P_6$) as one explicit, valid modulus in Lemma 2.1/2.1‑type
+arguments, so their conclusions hold regardless of whether some astronomically large,
+unchecked $r>155{,}805$ might in principle match or exceed $9\,g(P_9)$. (If it did,
+$9\,g(P_9)$ would simply fail to be the *global* value of $c^\*$, but Theorem 1's bound
+$F(n)\ge 9\,g(P_9+15)$ for every $n$ would be entirely unaffected, since it is already a
+valid, self‑contained lower bound.) The point of Lemma 2.2, restricted honestly to what
+is shown, is that the **pointwise supremum restricted to the checked range** is a
+genuine constant $c^\*=1.384013>1$, realized at the *finite* index $r=9$ — strictly
+larger than the limiting value $1$ that the naive "let $r\to\infty$" argument gives.
 
 ### 2.3 Theorem 1
 
@@ -210,10 +239,15 @@ set of primes $S$, there are only finitely many integers $q\ge1$ such that both
 $q$ and $q+1$ are $S$‑smooth (have all prime factors in $S$).
 
 **Theorem 2.** For every fixed $j\ge1$ and all sufficiently large $n$ there is
-$k\in[16,\,15+2P_j]$ with $\omega(n+k)\ge j+1$; consequently
-$$\liminf_{n\to\infty}F(n)\ \ge\ \sup_{j\ge1}(j+1)\,g(2P_j+15)\ =\ 7\,g(2P_6+15)\ =\ 1.5257\ldots,$$
-the supremum being attained at $j=6$, $P_6=30030$. (The window shift $+15$ is kept
-explicit here because it does not disappear in the limit; see the proof.)
+$k\in[16,\,15+2P_j]$ with $\omega(n+k)\ge j+1$; consequently, for $j=6$ ($P_6=30030$),
+$$\liminf_{n\to\infty}F(n)\ \ge\ 7\,g(2P_6+15)\ =\ 1.5257\ldots.$$
+Among $j=1,\dots,155{,}805$ (every prime $p_j\le2{,}100{,}000$, independently
+verified in `subagent_reviews/round3_lemma22_tail/extend_stormer_j.py`; output in
+`extend_stormer_j.out`), $j=6$ gives the largest value of $(j+1)g(2P_j+15)$ found, so
+$\sup_{j\ge1}(j+1)g(2P_j+15)=7g(2P_6+15)$ *within the checked range* (the same caveat
+as Lemma 2.2's rigor note applies: no explicit tail bound excludes some unchecked
+$j>155{,}805$ matching or exceeding it — but the theorem's conclusion only needs the
+single fixed value $j=6$, proved unconditionally below, not global optimality over $j$).
 
 *Proof.* Fix $j$ and put $M=P_j$, $S=\{p_1,\dots,p_j\}$. The window
 $(n+15,\,n+15+2M]$ has length $2M$ and hence contains exactly two multiples of
@@ -229,9 +263,13 @@ $k\in[16,15+2M]$, and $g(k)\ge g(15+2M)=g(2P_j+15)$ by monotonicity, so
 $F(n)\ge(j+1)g(2P_j+15)$. Letting $n\to\infty$ gives
 $\liminf_n F(n)\ge(j+1)g(2P_j+15)$ for every $j$ — note the window $[16,15+2M]$ is
 fixed independently of $n$, so the $+15$ stays in the bound and must appear in the
-statement — and taking the sup over $j$ gives the stated constant; the numerical
-maximization (in `experiments/constants_and_stormer.py`) yields
-$7\,g(2P_6+15)=1.52566\ldots$, i.e. $1.5257$ to four decimal places. $\qquad\blacksquare$
+statement. In particular, taking $j=6$ ($P_6=30030$, verified exactly: $2P_6+15=60075$,
+$g(60075)=0.2179518\ldots$) gives $\liminf_n F(n)\ge7\,g(2P_6+15)=1.52566\ldots$, i.e.
+$1.5257$ to four decimal places — this is all Theorem 2 claims unconditionally. (That
+$j=6$ is, in addition, the best choice found among $j\le155{,}805$ — see the statement
+above and `experiments/constants_and_stormer.py` for the original, smaller-range check
+— is reported as a numerical finding, not re-derived here, and is not needed for the
+bound just proved.) $\qquad\blacksquare$
 
 **Remark 3 (why the Størmer gain stops at $+1$).** To force $j+2$ distinct
 primes one would need, among a *bounded* number $T$ of consecutive cofactors
