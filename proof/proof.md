@@ -32,11 +32,15 @@ The problem records as *easy* that $F(n)\ge 1-o(1)$, i.e. $\liminf_n F(n)\ge 1$.
 This document establishes the following, each with a complete and auditable
 proof.
 
-- **Theorem 1 (unconditional, every $n$).** $F(n)\ge 1.384$ for *every* $n\ge 1$.
-  More precisely $\displaystyle \liminf_n F(n)\ \ge\ c^\*:=\sup_{m\ge 2}\omega(m)\,g(m)
-  = \max_{r\ge1} r\,g(P_r) = 9\,g(P_9)=1.384013\ldots$, where $P_r=\prod_{i\le r}p_i$
-  is the $r$‑th primorial. This strictly improves the recorded bound
-  $\liminf_n F(n)\ge 1$.
+- **Theorem 1 (unconditional, every $n$).** $F(n)\ge 9\,g(P_9+15)=1.384012737\ldots>1.384$
+  for *every* $n\ge 1$, hence $\liminf_n F(n)\ge 1.384012737\ldots$ This strictly improves
+  the recorded bound $\liminf_n F(n)\ge 1$. The proof optimizes over the *idealized*
+  constant $c^\*:=\sup_{m\ge 2}\omega(m)\,g(m)=\max_{r\ge1} r\,g(P_r)=9\,g(P_9)=1.384012741\ldots$
+  (attained with no window shift) to identify $r=9$ as the best primorial index; $c^\*$
+  itself is *not* claimed to be a lower bound for $F(n)$ or $\liminf_n F(n)$ — see Remark 2
+  below, where the two closely-spaced constants $9\,g(P_9+15)<c^\*=9\,g(P_9)$
+  (they differ by $\approx3.2\times10^{-9}$) are kept explicitly distinct. Both round to
+  "$1.384013$" at six significant figures, which is the only sense in which they coincide.
 
 - **Theorem 2 (unconditional, Størmer refinement).**
   $\displaystyle \liminf_n F(n)\ \ge\ \sup_{j\ge1}(j+1)\,g(2P_j+15) = 7\,g(2P_6+15) = 1.5257\ldots$
@@ -161,9 +165,11 @@ genuine constant $c^\*=1.384013>1$, realized at the *finite* index $r=9$.
 ### 2.3 Theorem 1
 
 **Theorem 1.** For every $n\ge 1$,
-$$F(n)\ \ge\ 9\,g(P_9+15)\ =\ 1.384013\ldots\ >\ 1.$$
-In particular $\displaystyle\liminf_{n\to\infty}F(n)\ge c^\*=1.384013$, which
-strictly improves the known bound $\liminf_n F(n)\ge 1$.
+$$F(n)\ \ge\ 9\,g(P_9+15)\ =\ 1.384012737\ldots\ >\ 1.$$
+In particular $\displaystyle\liminf_{n\to\infty}F(n)\ge 9\,g(P_9+15)=1.384012737\ldots$,
+which strictly improves the known bound $\liminf_n F(n)\ge 1$. (We do *not* claim
+$\liminf_n F(n)\ge c^\*=9\,g(P_9)=1.384012741\ldots$: that idealized constant drops the
+$+15$ window shift and is not established as a lower bound by this argument — see Remark 2.)
 
 *Proof.* Apply Lemma 2.1 with $M=P_9$, whose nine prime factors give
 $\omega(P_9)=9$. We obtain a $k\in[16,15+P_9]$ with $P_9\mid n+k$, hence
@@ -178,10 +184,18 @@ the improvement is a one‑line optimization, but the resulting constant
 $c^\*=\sup_m\omega(m)g(m)$ is exactly the "finite max‑order constant" and is the
 correct description of what the divisibility (CRT) method alone can deliver.
 
-**Remark 2 (we do not compute the exact liminf).** Theorem 1 gives a lower bound
-for $\liminf_n F(n)$. We do **not** claim $\liminf_n F(n)=c^\*$; determining the
-exact value would require understanding the integers $n$ for which no shift beats
-the bare primorial term, which are exactly the adversarial integers of §5.
+**Remark 2 (we do not compute the exact liminf, and $c^\*$ is not itself a proven bound).**
+Theorem 1 gives the lower bound $9\,g(P_9+15)=1.384012737\ldots$ for $\liminf_n F(n)$. The
+idealized constant $c^\*=9\,g(P_9)=1.384012741\ldots$ (Lemma 2.2, no window shift) is
+*strictly larger* than $9\,g(P_9+15)$ — since $g$ is decreasing on $[16,\infty)$ (Lemma 1.1),
+$g(P_9+15)<g(P_9)$ always, for any fixed $P_9$, independently of $n$ — so $c^\*$ is **not**
+established as a lower bound for $F(n)$ or for $\liminf_n F(n)$ by this proof; it is used only
+to select $r=9$ as the optimal primorial index in Lemma 2.2. Both constants round to
+"$1.384013$" at six significant figures, which is coincidental precision, not equality; a
+2026-12-26 adversarial review flagged this exact distinction (see
+`subagent_reviews/`). We do **not** claim $\liminf_n F(n)=c^\*$ either way; determining the
+exact value of $\liminf_n F(n)$ would require understanding the integers $n$ for which no
+shift beats the bare primorial term, which are exactly the adversarial integers of §5.
 
 ---
 
@@ -395,7 +409,7 @@ $$\omega(n+k)\,g(k)\ \ge\ 1+c\,\frac{\log k}{(\log\log k)^2}\cdot\frac{\log\log 
 since the witnessing $k$ still has $\log\log k\to\infty$; so even such a
 strengthening leaves the primorial method at $\liminf=1$. This is the quantitative
 reason the primorial method yields
-$\liminf F(n)\ge c^\*$ (Theorem 1) and, with the one‑prime Størmer gain,
+$\liminf F(n)\ge 9\,g(P_9{+}15)\approx c^\*$ (Theorem 1) and, with the one‑prime Størmer gain,
 $\ge 1.5257$ (Theorem 2), but **cannot** reach $\infty$: a multiplicative factor
 $B\to\infty$ requires $\omega(n+k)\gg\frac{\log k}{\log\log k}$ at a $k$ with
 $\log k=o(\omega(n+k)\log\log k)$, i.e. the forced primes must be accompanied by
@@ -420,7 +434,8 @@ above. Concretely, a proof would require **one** of:
 Neither is available in the current literature: the sieve+moment method produces
 upper bounds and is explicitly stated by its authors to stop a $\log\log k$ factor
 short of the required normalization, while the elementary CRT method produces
-lower bounds that saturate at the constant $c^\*$ (Theorems 1–2). This is the
+lower bounds that saturate at the constant $c^\*$ (Theorems 1–2, up to the negligible
+$+15$ window correction of Remark 2). This is the
 precise sense in which #1203 requires a tool that does not yet exist.
 
 ---

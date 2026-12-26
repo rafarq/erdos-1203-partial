@@ -1,0 +1,94 @@
+
+==============================================================================
+TASK 4a: brute-force sieve of omega(m) for ALL integers m in [2, N]
+==============================================================================
+N = 60,000,000
+primes <= N: 3,562,115  (sieve took 0.7s)
+omega sieve (distinct prime factor count) took 8.3s
+
+Max of omega(m)*g(m) over ALL m in [2,60000000]: 1.381461 at m=9699690
+omega(9699690) = 8
+
+Top 15 values of omega(m)*g(m) found in the full linear sweep:
+   m=9699690      omega= 8  g(m)= 0.172683  omega*g= 1.381461
+   m=510510       omega= 7  g(m)= 0.195988  omega*g= 1.371916
+   m=11741730     omega= 8  g(m)= 0.171381  omega*g= 1.371049
+   m=13123110     omega= 8  g(m)= 0.170634  omega*g= 1.365068
+   m=570570       omega= 7  g(m)= 0.194979  omega*g= 1.364854
+   m=14804790     omega= 8  g(m)= 0.169831  omega*g= 1.358651
+   m=30030        omega= 6  g(m)= 0.226297  omega*g= 1.357781
+   m=15825810     omega= 8  g(m)= 0.169391  omega*g= 1.355130
+   m=690690       omega= 7  g(m)= 0.193273  omega*g= 1.352910
+   m=16546530     omega= 8  g(m)= 0.169099  omega*g= 1.352791
+   m=17160990     omega= 8  g(m)= 0.168860  omega*g= 1.350882
+   m=17687670     omega= 8  g(m)= 0.168663  omega*g= 1.349304
+   m=746130       omega= 7  g(m)= 0.192593  omega*g= 1.348150
+   m=18888870     omega= 8  g(m)= 0.168236  omega*g= 1.345889
+   m=19399380     omega= 8  g(m)= 0.168064  omega*g= 1.344508
+
+Number of m in [2,60000000] with omega(m)*g(m) > 1.384013: 0
+CONFIRMED: no counterexample among the 59,999,999 integers checked (the linear sweep covers primorials up to P_7=2310 ... P_8=9699690, well inside range; P_9=223092870 is just beyond N and is checked separately below).
+
+[elapsed 22.9s]
+
+==============================================================================
+TASK 4b: exhaustive subset-of-primes search (squarefree products), up to 2^24 subsets
+==============================================================================
+Using the first 24 primes: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89]
+Enumerated 16,777,216 subsets (squarefree products of subsets of the first 24 primes) in 0.4s
+
+Global max over ALL 16,777,215 squarefree products of subsets of the first 24 primes:
+   omega*g = 1.384013  with omega=9, log(m)=19.2231  (m = exp(log m), astronomically large if omega large)
+   Primes chosen in the maximizing subset: [2, 3, 5, 7, 11, 13, 17, 19, 23]
+   Is this exactly {first 9 primes} (= P_9's factor set)? True
+
+Number of subset-products (out of 16,777,215) exceeding 1.384013: 0
+CONFIRMED: no subset of the first 24 primes (any combination, any size, contiguous or not) beats 1.384013; the global maximizer among all these 2^24 squarefree numbers IS exactly the primorial P_9=223092870.
+
+Per-omega-count best squarefree product among the subset search (r=1..9):
+  r=1: best omega*g = 0.367573
+  r=2: best omega*g = 0.735754
+  r=3: best omega*g = 1.079732
+  r=4: best omega*g = 1.254178
+  r=5: best omega*g = 1.321528
+  r=6: best omega*g = 1.357781
+  r=7: best omega*g = 1.371916
+  r=8: best omega*g = 1.381461
+  r=9: best omega*g = 1.384013
+
+[elapsed 26.9s]
+
+==============================================================================
+TASK 4c: local adversarial search around P_9 and other primorials (exact factorization)
+==============================================================================
+Near P_9=223092870: best omega*g in window +/-20000 is 1.384013 at m=223092870 (omega=9)
+Near P_8=9699690: best omega*g in window +/-20000 is 1.381461 at m=9699690 (omega=8)
+Near P_10=6469693230: best omega*g in window +/-20000 is 1.380022 at m=6469693230 (omega=10)
+
+Any local neighbor of P_8,P_9,P_10 beating 1.384013? NO
+
+==============================================================================
+TASK 4d: heuristic argument (not a new proof, just corroboration)
+==============================================================================
+
+For any m with omega(m)=r (exactly r distinct prime factors), the minimum possible
+value of m is P_r = p_1 p_2 ... p_r (achieved by taking each prime to the first
+power, and choosing the r SMALLEST primes). Any other m with omega(m)=r either:
+  (a) uses a different set of r primes (necessarily >= P_r in value, since
+      replacing any prime by a larger one, or adding higher multiplicity of an
+      existing prime, only increases m without increasing omega), or
+  (b) is P_r itself.
+Since g(m) is strictly decreasing for m>=16 (Lemma 1.1), and P_r>=P_3=30>=16 for
+r>=3, we get g(m) <= g(P_r) for every m with omega(m)=r (r>=3), with equality
+only at m=P_r. Hence sup{omega(m)g(m): omega(m)=r} = r*g(P_r) for r>=3, and this
+is *exactly* what the exhaustive subset-of-primes search (4b) verified
+computationally for r=1..9 with no exception.
+It remains only to maximize r*g(P_r) over r, which is a 1-dimensional discrete
+optimization (done in Task 2) with maximum at r=9. Both the brute force sieve
+(4a, covering all integers up to 6*10^7) and the exhaustive prime-subset search
+(4b, covering arbitrary squarefree numbers made of the first 24 primes, i.e. far
+beyond 6*10^7, including P_9 itself exactly) corroborate this with zero
+exceptions found.
+
+
+Total elapsed: 31.1s

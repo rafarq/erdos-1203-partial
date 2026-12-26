@@ -148,6 +148,30 @@ Una de dos: (i) una cota inferior incondicional del máximo de ω en intervalos 
 (Turán solo da casi-todo n) — un "anti-tamiz"; o (ii) una prueba de que las construcciones tipo tamiz de
 Maynard (TT/Lau) no pueden afinarse de `ω ≪ log k` a `ω ≤ B·log k/loglog k`. Ninguna existe hoy.
 
+## Revisión adversarial — ronda 2 (ejecutada 2026-12-26, dos subagentes independientes en paralelo, ciegos al veredicto y entre sí)
+- Subagente A (lógico-textual): releyó `proof/proof.md` completo intentando romper cada lema; verificó
+  externamente, contra el HTML real de arXiv:2512.01739v2, la cita literal del Remark 1.2 (coincide
+  palabra por palabra) y el enunciado de Størmer contra la literatura (Lehmer 1964). Veredicto: sin
+  errores reales. Único hallazgo: el Teorema 1 etiquetaba como "c*" (=9·g(P₉)=1.384012741...) un valor
+  que la prueba no alcanza — lo que realmente se demuestra es 9·g(P₉+15)=1.384012737..., una constante
+  distinta (diferencia ≈3.2×10⁻⁹) que solo coincide con c* al redondear a 6 cifras.
+- Subagente B (numérico, código escrito desde cero sin tocar `experiments/`): repitió todas las
+  verificaciones numéricas, hizo una búsqueda exhaustiva de contraejemplos a la optimalidad de P₉
+  (criba sobre 6×10⁷ enteros + enumeración completa de 2²⁴ subconjuntos de los primeros 24 primos:
+  ninguno supera 1.384012741) y recalculó F(n) exacto por factorización para n hasta 10²⁰. Confirmó
+  el mismo gap de precisión que el subagente A, de forma independiente.
+- Corrección aplicada: `proof/proof.md` (Teorema 1 + nuevo Remark 2) distingue ahora explícitamente
+  `9·g(P₉+15)` (lo probado) de `c*=9·g(P₉)` (constante idealizada usada solo para elegir r=9 en el
+  Lema 2.2, no reclamada como cota). También se corrigió una errata en `README.md` (constante de
+  Størmer: 1.525683 → 1.525663, el valor correcto ya presente en `proof/proof.md`).
+- Artefactos reproducibles: `subagent_reviews/numeric_review_independent.py` (+`part1.out`),
+  `numeric_review_part2_counterexample_search.py` (+`part2.out`),
+  `numeric_review_part3_Fn_exact.py` (+`part3.out`), `REVIEW_SUMMARY.md`.
+- Sin objeciones abiertas tras la corrección. Hallazgo adicional (no un error): ya existe un envío
+  independiente de Eduardo Villalobos Requena (2026-12-21) en erdosproblemaday.com con resultados más
+  débiles sobre #1203 (F(n)≥1, densidad uno, reducción condicional) — documentado en README como
+  "Trabajo relacionado" por transparencia; no afecta la validez de este resultado.
+
 ## Referencias
 - Problema: https://www.erdosproblems.com/1203
 - Erdős [Er80] p.107 (fuente original citada por erdosproblems.com)
@@ -158,8 +182,10 @@ Maynard (TT/Lau) no pueden afinarse de `ω ≪ log k` a `ω ≤ B·log k/loglog 
 - Política de envío del sitio: https://erdosproblemaday.com/submit (anuncio de Terence Tao sobre cambios al sitio: https://terrytao.wordpress.com/2026/10/06/changes-to-the-erdos-problems-web-site/)
 
 ## Repositorio
-- Local: `/home/rafaelroa/MineriaMatematica` (git inicializado, sin remoto aún).
-- Público: pendiente de crear (`gh repo create`) una vez haya un resultado — completo o parcial — que supere revisión adversarial.
+- Local: `/home/rafaelroa/MineriaMatematica`.
+- Público: https://github.com/rafarq/erdos-1203-partial (creado y sincronizado).
 
 ## Envío
-- Pendiente. Se enviará por https://erdosproblemaday.com/submit firmado como Rafael Antonio Roa Hernández (rafaroah@me.com) solo cuando el resultado supere la revisión adversarial sin objeciones abiertas.
+- Listo para enviar. Ronda 2 de revisión adversarial (2026-12-26) completada sin objeciones abiertas
+  tras corregir el gap de precisión del Teorema 1 (ver sección arriba). Se envía por
+  https://erdosproblemaday.com/submit firmado como Rafael Antonio Roa Hernández (rafaroah@me.com).

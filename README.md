@@ -7,7 +7,7 @@ Resultado parcial, auditado adversarialmente, sobre el [problema abierto #1203 d
 Se sabe que F(n) ≥ 1−o(1) (acotación trivial). Este trabajo no resuelve la conjetura general, pero prueba:
 
 1. **F(n) ≥ 1.384013 para TODO n** (incondicional, vía ventana-de-múltiplo con M = P₉ = 223092870, el 9º primorial).
-2. **liminf F(n) ≥ 1.525683** (vía el teorema de Størmer, 1897).
+2. **liminf F(n) ≥ 1.525663** (vía el teorema de Størmer, 1897).
 3. **F(n) → ∞ para casi todo n** (densidad 1), vía el teorema de Turán/Hardy–Ramanujan sobre el orden normal de ω.
 4. Una caracterización exacta de por qué el método elemental (CRT/primoriales) satura en una constante y no puede dar F(n)→∞ para todo n, y de por qué la maquinaria reciente de Tao–Teräväinen (arXiv:2512.01739) y Lau (arXiv:2604.15042) tampoco cierra la brecha (normalización y dirección opuestas).
 
@@ -22,10 +22,17 @@ Este resultado se produjo con agentes de IA bajo supervisión humana, de la sigu
   - Un subagente (Claude Sonnet 5) revisó la lógica completa del documento, los cuantificadores del teorema de Størmer, la equivalencia de la Proposición 4.1 y verificó externamente (vía web) todas las citas (erdosproblems.com, arXiv, el repo Lean `formal-conjectures`).
   - Otro subagente (Claude Sonnet 5), de forma independiente del anterior y escribiendo su propio código desde cero, re-verificó numéricamente todas las constantes y ejecutó una búsqueda adversarial por fuerza bruta (barrido exhaustivo de ~2×10⁷ enteros) intentando refutar la optimalidad del primorial P₉; no encontró ningún contraejemplo y produjo además una prueba elemental adicional de esa optimalidad.
 - **Correcciones:** ambas revisiones no encontraron errores que invalidasen los teoremas, pero sí 6 huecos de rigor genuinos (manejo de k=1 en la definición de F(n), una fórmula con un desfase de +15 omitido, un paso de Cauchy–Schwarz no desarrollado, una cota con un error de ~10⁻⁶, dos casos base sin calcular explícitamente, y una cita no verificable que se retiró por precaución en vez de mantenerse). Claude Code aplicó las 6 correcciones.
-- **Revisión de consistencia final (ronda 2, un tercer subagente independiente):** confirmó que las 6 correcciones no introdujeron errores nuevos ni inconsistencias, y volvió a ejecutar los scripts numéricos de forma independiente.
+- **Revisión adversarial independiente (ronda 2, dos subagentes en paralelo, sin conocer el veredicto del orquestador ni el de la ronda 1), tras la corrección anterior:**
+  - Un subagente (Claude Sonnet 5) repitió desde cero la revisión lógico-textual punto por punto (convención de k pequeño vs. la formalización Lean, Lema 2.1, Lema 2.2, teorema de Størmer, Cauchy–Schwarz, Proposición 4.1) y re-verificó externamente, palabra por palabra contra el HTML real del paper, la cita del *Remark 1.2* de Tao–Teräväinen sobre Erdős #679.
+  - Otro subagente (Claude Sonnet 5), escribiendo de nuevo todo su código desde cero sin reutilizar `experiments/`, repitió la verificación numérica de las constantes y una búsqueda exhaustiva de contraejemplos (criba sobre 6×10⁷ enteros y enumeración completa de los 2²⁴ subconjuntos de los primeros 24 primos) a la optimalidad de P₉, y calculó F(n) exactamente por factorización para comprobar la cota del Teorema 1.
+  - Resultado de la ronda 2 (artefactos reproducibles en [`subagent_reviews/`](subagent_reviews/)): sin errores aritméticos ni lógicos; sí detectó un hueco real de precisión en el enunciado del Teorema 1, que etiquetaba como "c\* = 9·g(P₉) = 1.384013" un valor que la demostración en realidad no alcanza (la prueba sólo da 9·g(P₉+15), una constante distinta y ligeramente menor, que difiere de c\* en ≈3.2×10⁻⁹; ambas redondean igual a simple vista). Se corrigió en `proof/proof.md` (Teorema 1 y Remark 2), distinguiendo explícitamente ambas constantes y retirando la afirmación no probada. También se corrigió una errata numérica en este README (liminf de Størmer: 1.525683 → 1.525663).
 - **Verificación humana:** Rafael Antonio Roa Hernández revisó el proceso, las fuentes citadas y el veredicto final antes de la publicación y el envío.
 
 Ningún paso de la cadena de revisión conoció el veredicto de un paso anterior antes de completar su propio análisis.
+
+## Trabajo relacionado
+
+Al cierre de este trabajo existe ya un envío independiente sobre el mismo problema en erdosproblemaday.com (Eduardo Villalobos Requena, 2026-12-21), que prueba —con otro método, verificado en Lean/CI— $F(n)\ge 1$ incondicional, divergencia en densidad uno, y una reducción condicional a una hipótesis de intervalo corto. No hay solapamiento problemático: esos resultados son estrictamente más débiles en la cota incondicional ($F(n)\ge 1$ frente a $F(n)\ge 1.384$ aquí) y no incluyen ni el refinamiento de Størmer ($\ge 1.5257$) ni el análisis explícito de por qué Tao–Teräväinen/Lau no cierran la brecha — se mencionan aquí por transparencia y prioridad, no porque afecten la validez de ninguno de los dos trabajos.
 
 ## Autor
 

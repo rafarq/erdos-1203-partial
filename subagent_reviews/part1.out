@@ -1,0 +1,126 @@
+
+==============================================================================
+TASK 1: g(k) = loglog(k)/log(k) for k=2..30
+==============================================================================
+k=  2  g(k) = -0.5287663729
+k=  3  g(k) =  0.0856060219
+k=  4  g(k) =  0.2356168135
+k=  5  g(k) =  0.2956839724
+k=  6  g(k) =  0.3254890463
+k=  7  g(k) =  0.3421174461
+k=  8  g(k) =  0.3520653759
+k=  9  g(k) =  0.3582678877
+k= 10  g(k) =  0.3622156887
+k= 11  g(k) =  0.3647329359
+k= 12  g(k) =  0.3663055485
+k= 13  g(k) =  0.3672348275
+k= 14  g(k) =  0.3677153089
+k= 15  g(k) =  0.3678768187
+k= 16  g(k) =  0.3678084068
+k= 17  g(k) =  0.3675725751
+k= 18  g(k) =  0.3672140537
+k= 19  g(k) =  0.3667653863
+k= 20  g(k) =  0.3662505859
+k= 21  g(k) =  0.3656875838
+k= 22  g(k) =  0.3650899056
+k= 23  g(k) =  0.3644678407
+k= 24  g(k) =  0.3638292704
+k= 25  g(k) =  0.3631802653
+k= 26  g(k) =  0.3625255197
+k= 27  g(k) =  0.3618686740
+k= 28  g(k) =  0.3612125535
+k= 29  g(k) =  0.3605593507
+k= 30  g(k) =  0.3599107618
+
+k in [2,30] with g(k) < 0: [2]
+CONFIRMED: g(k) < 0 only at k=2 (for k in [2,30]).
+g(k) > 0 for all k in [3,30]: True
+g strictly increasing on integers [3,15]: True
+g strictly decreasing on integers [16,30]: True
+
+Integer argmax of g on [2,30] is k = 15
+g(15)  = 0.3678768187
+g(16)  = 0.3678084068
+1/e    = 0.3678794412
+g(15) < g(16)? False  (should be FALSE -> g(15) is the max)
+g(15) < 1/e strictly? True
+1/e - g(15) = 2.622e-06  (doc claims ~2.6e-6)
+
+Doc states g(15)~0.3678768, g(16)~0.3678084
+Computed  g(15)=0.3678768, g(16)=0.3678084
+CONFIRMED: numeric values of g(15), g(16) match the document to displayed precision.
+
+==============================================================================
+TASK 2: r*g(P_r) for r=1..20 (P_r = r-th primorial)
+==============================================================================
+First 25 primes: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97]
+r= 1  P_r=2                               r*g(P_r)=-0.528766  (logsum cross-check -0.528766, agree=True)
+r= 2  P_r=6                               r*g(P_r)=0.650978  (logsum cross-check 0.650978, agree=True)
+r= 3  P_r=30                              r*g(P_r)=1.079732  (logsum cross-check 1.079732, agree=True)
+r= 4  P_r=210                             r*g(P_r)=1.254178  (logsum cross-check 1.254178, agree=True)
+r= 5  P_r=2310                            r*g(P_r)=1.321528  (logsum cross-check 1.321528, agree=True)
+r= 6  P_r=30030                           r*g(P_r)=1.357781  (logsum cross-check 1.357781, agree=True)
+r= 7  P_r=510510                          r*g(P_r)=1.371916  (logsum cross-check 1.371916, agree=True)
+r= 8  P_r=9699690                         r*g(P_r)=1.381461  (logsum cross-check 1.381461, agree=True)
+r= 9  P_r=223092870                       r*g(P_r)=1.384013  (logsum cross-check 1.384013, agree=True)
+r=10  P_r=6469693230                      r*g(P_r)=1.380022  (logsum cross-check 1.380022, agree=True)
+r=11  P_r=200560490130                    r*g(P_r)=1.377530  (logsum cross-check 1.377530, agree=True)
+r=12  P_r=7420738134810                   r*g(P_r)=1.372269  (logsum cross-check 1.372269, agree=True)
+r=13  P_r=304250263527210                 r*g(P_r)=1.367102  (logsum cross-check 1.367102, agree=True)
+r=14  P_r=13082761331670030               r*g(P_r)=1.363361  (logsum cross-check 1.363361, agree=True)
+r=15  P_r=614889782588491410              r*g(P_r)=1.359588  (logsum cross-check 1.359588, agree=True)
+r=16  P_r=32589158477190044730            r*g(P_r)=1.355023  (logsum cross-check 1.355023, agree=True)
+r=17  P_r=1922760350154212639070          r*g(P_r)=1.350059  (logsum cross-check 1.350059, agree=True)
+r=18  P_r=117288381359406970983270        r*g(P_r)=1.346142  (logsum cross-check 1.346142, agree=True)
+r=19  P_r=7858321551080267055879090       r*g(P_r)=1.341952  (logsum cross-check 1.341952, agree=True)
+r=20  P_r=557940830126698960967415390     r*g(P_r)=1.338103  (logsum cross-check 1.338103, agree=True)
+
+Global max over r=1..20 at r = 9, value = 1.384013
+P_9 = 223092870
+CONFIRMED: max is at r=9, P_9=223092870, 9*g(P_9) = 1.384013 (doc: 1.384013...)
+
+Strictly decreasing for r=9..20: True
+Strictly increasing for r=3..9: True
+Sequence r*g(P_r), r=3..14: [1.079732, 1.254178, 1.321528, 1.357781, 1.371916, 1.381461, 1.384013, 1.380022, 1.37753, 1.372269, 1.367102, 1.363361]
+  (extra) r=30: r*g(P_r) = 1.309468  (should trend -> 1 from above)
+  (extra) r=50: r*g(P_r) = 1.272228  (should trend -> 1 from above)
+  (extra) r=100: r*g(P_r) = 1.230916  (should trend -> 1 from above)
+  (extra) r=200: r*g(P_r) = 1.198404  (should trend -> 1 from above)
+
+==============================================================================
+TASK 2b: S_1, S_2 (max of omega(m)*g(m) restricted to omega(m)=1,2) via brute force
+==============================================================================
+S_1 = max over {m: omega(m)=1} of g(m), searched m<=
+200000: value=0.3678084 at m=16
+S_2 = max over {m: omega(m)=2} of 2*g(m), searched m<=200000: value=0.7357536 at m=15
+
+Doc claims: S_1 = g(16) = 0.3678084 at m=16 (NOT at P_1=2, g(2)=-0.5288)
+Doc claims: S_2 = 2*g(15) = 0.7357536 at m=15 (NOT at P_2=6, 2*g(6)=0.6510)
+CONFIRMED: brute force independently finds argmax 16 for r=1 and 15 for r=2,
+confirming these two small classes are NOT maximized at the primorial P_1=2, P_2=6.
+Both S_1=0.3678 and S_2=0.7358 are well below c*=1.384013.
+
+==============================================================================
+TASK 3: (j+1)*g(2*P_j+15) for j=1..15 (Stormer refinement)
+==============================================================================
+j= 1  P_j=2                2P_j+15=19                 (j+1)*g(2P_j+15) = 0.733531
+j= 2  P_j=6                2P_j+15=27                 (j+1)*g(2P_j+15) = 1.085606
+j= 3  P_j=30               2P_j+15=75                 (j+1)*g(2P_j+15) = 1.355116
+j= 4  P_j=210              2P_j+15=435                (j+1)*g(2P_j+15) = 1.484886
+j= 5  P_j=2310             2P_j+15=4635               (j+1)*g(2P_j+15) = 1.516205
+j= 6  P_j=30030            2P_j+15=60075              (j+1)*g(2P_j+15) = 1.525663
+j= 7  P_j=510510           2P_j+15=1021035            (j+1)*g(2P_j+15) = 1.519072
+j= 8  P_j=9699690          2P_j+15=19399395           (j+1)*g(2P_j+15) = 1.512572
+j= 9  P_j=223092870        2P_j+15=446185755          (j+1)*g(2P_j+15) = 1.502058
+j=10  P_j=6469693230       2P_j+15=12939386475        (j+1)*g(2P_j+15) = 1.487111
+j=11  P_j=200560490130     2P_j+15=401120980275       (j+1)*g(2P_j+15) = 1.475580
+j=12  P_j=7420738134810    2P_j+15=14841476269635     (j+1)*g(2P_j+15) = 1.462558
+j=13  P_j=304250263527210  2P_j+15=608500527054435    (j+1)*g(2P_j+15) = 1.450746
+j=14  P_j=13082761331670030  2P_j+15=26165522663340075  (j+1)*g(2P_j+15) = 1.441304
+j=15  P_j=614889782588491410  2P_j+15=1229779565176982835  (j+1)*g(2P_j+15) = 1.432540
+
+Global max over j=1..15 at j = 6, value = 1.525663
+P_6 = 30030
+CONFIRMED: max at j=6, P_6=30030, 7*g(2*P_6+15) = 1.525663 (doc: 1.525663.../1.5257)
+
+Total elapsed so far: 0.4s
