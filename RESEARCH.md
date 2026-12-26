@@ -1,6 +1,27 @@
 # RESEARCH.md — Erdős Problem #1203
 
-## Estado: EN PROGRESO (investigación activa, arrancada 2026-12-26)
+## Estado: RESULTADO PARCIAL RIGUROSO (entregables (b) + (c)); el caso todo-n sigue ABIERTO.
+
+Veredicto (2026-12-26). Probado con demostración completa y auditable en `proof/proof.md`:
+- **(b) Cota incondicional, todo n:** `F(n) ≥ 1.384013` para todo `n ≥ 1` (mejora estricta de `1-o(1)`),
+  con `liminf_n F(n) ≥ c* := sup_m ω(m)·loglog m/log m = 9·g(P_9) = 1.384013`, alcanzado en el
+  primorial P_9 = 223092870.
+- **(b) Refinamiento incondicional (liminf, vía teorema de Størmer):** `liminf_n F(n) ≥ 7·g(2·P_6) = 1.5257`.
+- **(b) Densidad uno → ∞:** para casi todo n, `F(n) ≥ (1/e − o(1)) loglog n → ∞` (Turán + Hardy–Ramanujan),
+  con conjunto excepcional `O(x/loglog x)` (y `≪ x(log x)^{-1+o(1)}` vía grandes desviaciones).
+- **(c) Obstáculo exacto:** `F(n)→∞ ⟺ ∀B>0 el conjunto {n : ω(n+k) ≤ B·log k/loglog k ∀k} es finito`.
+  Lau da `ω(n+k) ≪ log k` (factor `loglog k` corto de la normalización necesaria y en dirección opuesta,
+  cota superior); Tao–Teräväinen dan `ω(n+k) ≪ k` (aún más débil) y declaran explícitamente que la
+  normalización `log k/loglog k` (Erdős #679, su Remark 1.2) está fuera de su método; el método elemental
+  de CRT/primoriales (único que da cotas INFERIORES) satura en la constante `c*` (razón → 1). Falta una
+  herramienta nueva, descrita con precisión en `proof/proof.md §5`.
+
+El caso **todo n** de `F(n)→∞` (entregable (a)) queda **ABIERTO**: es equivalente a un "dual
+multiplicativo de #679" que ni la maquinaria de Tao–Teräväinen/Lau ni el método CRT alcanzan.
+
+---
+
+## Historial: EN PROGRESO (investigación activa, arrancada 2026-12-26)
 
 ## Enunciado exacto (fuente: https://www.erdosproblems.com/1203, [Er80, p.107])
 
@@ -36,11 +57,30 @@ Tomando Q_j = primorial de los primeros j primos y m = Q_j · t con t = ⌈n/Q_j
 4. Verificación numérica (Python, sympy/numpy en .venv): calcular F(n) exactamente para n hasta 10^6-10^7 y ver si el comportamiento empírico sugiere F(n)→∞ más rápido que la cota trivial, y a qué tasa.
 5. Distinguir SIEMPRE evidencia numérica (comportamiento para n finito) de prueba (asíntota n→∞). Documentar cualquier resultado parcial riguroso (p.ej. F(n) ≥ c·loglog(n) para alguna constante c, aunque no sea el resultado completo) como contribución válida si resiste revisión adversarial.
 
-## Intentos fallidos
-- (ver "Intento 0" arriba: primorial/sub-primorial ingenuo, descartado por razón de escala)
+## Intentos / vías y su desenlace
+- **Intento 0 (primorial ingenuo con índice → ∞):** da `F(n) ≥ r·g(P_r) → 1`. Descartado por escala.
+  CLAVE: el fallo es enviar el índice r a ∞. Congelándolo en el óptimo finito r=9 se obtiene la constante
+  `c* = 1.384 > 1` (Teorema 1). Esto es lo que rescata parte del método.
+- **Dualización directa de Tao–Teräväinen/Lau (paso 2 del plan):** FALLA. Esos papers producen cotas
+  SUPERIORES de ω (suprimen factores primos) con normalización `log k` (Lau) o `k` (TT); #1203 necesita
+  cotas INFERIORES con normalización `log k/loglog k`. Hay dos brechas simultáneas (dirección + factor
+  `loglog k`). Documentado en `proof/proof.md §5.2`. Los propios TT marcan `log k/loglog k` (su Remark 1.2)
+  como fuera de su método.
+- **Argumento de promedio (sum_{k≤K} ω(n+k) ≥ (1+o(1)) K loglog K, válido para TODO n):** da que existe
+  k≤K con ω(n+k) ≥ (1+o(1)) loglog K, pero EN POSICIÓN k desconocida (posiblemente ~K), donde g(k) es
+  minúsculo; el producto → 0. FALLA para la cota de F porque no localiza ω grande en k pequeño. (El
+  adversario de Lau/TT confirma que no se puede localizar para todo n.)
+- **Factores extra del cofactor (ω(n+k) = j + ω*(q) con n+k = P_j·q):** da ganancia multiplicativa
+  `1 + ω*(q)·loglog(P_j)/log(P_j)`, que → ∞ solo si ω*(q) → ∞ garantizado — lo que el adversario de Lau/TT
+  niega (ω pequeño en todo intervalo corto). Rescata exactamente +1 factor vía Størmer (Teorema 2), no más.
+- **Refutación aditiva de #679 (DottedCalculator, Lean verificado):** usa el MISMO truco primorial/CRT;
+  da exceso ADITIVO `ω(n-k) ≥ log k/loglog k + C`, que en la normalización multiplicativa de #1203 da
+  `F ≥ 1 + C·g(k) → 1` (porque k ~ P_m). Confirma que el método CRT satura en razón 1. Documentado en §5.3.
 
-## Siguiente paso concreto
-Lanzar Claude Code CLI (`claude`, modelo `claude-opus-5-6`, por orden explícita de Rafa) en `/home/rafaelroa/MineriaMatematica`, con permiso de escritura (`acceptEdits`), para: leer los dos papers, intentar la dualización del paso 2, y correr los experimentos numéricos del paso 4, documentando todo aquí y en `proof/`.
+## Lo que haría falta para cerrar el caso todo-n (ver proof/proof.md §5.4)
+Una de dos: (i) una cota inferior incondicional del máximo de ω en intervalos cortos válida para TODO n
+(Turán solo da casi-todo n) — un "anti-tamiz"; o (ii) una prueba de que las construcciones tipo tamiz de
+Maynard (TT/Lau) no pueden afinarse de `ω ≪ log k` a `ω ≤ B·log k/loglog k`. Ninguna existe hoy.
 
 ## Referencias
 - Problema: https://www.erdosproblems.com/1203

@@ -1,0 +1,21 @@
+# sieving omega up to N=30000000 ...
+# done. K=30000
+# primorials P_j<=K: [(1, 2), (2, 6), (3, 30), (4, 210), (5, 2310)]; best guaranteed c_j within K = 1.3215
+[A] band n in [10000000,10300000): min F_K=1.81221 at n=10250786(k=3172); mean=2.08526
+[C] argmax-k over 30000 n: {'16-100': 17300, 'k<=15': 2654, '101-1e3': 9509, '1e3-1e4': 537}
+[B] growth:
+    n=     1000: F_K=1.4650(k=20) loglogn=1.9326
+    n=     5000: F_K=1.4788(k=460) loglogn=2.1421
+    n=    20000: F_K=1.8313(k=20) loglogn=2.2929
+    n=   100000: F_K=1.7434(k=50) loglogn=2.4435
+    n=   500000: F_K=1.8111(k=10) loglogn=2.5743
+    n=  1000000: F_K=1.9755(k=110) loglogn=2.6258
+    n=  2000000: F_K=1.9508(k=130) loglogn=2.6747
+[D] structured worst case near multiples of P_j (claim: F(n) >= c_j = j*g(P_j)):
+    j=1 P_j=       2 c_j=nan: min F_K over 18 n (n=tP_j+r) = 1.0876 (n=4,k=26)  **BELOW c_j**
+    j=2 P_j=       6 c_j=0.6510: min F_K over 18 n (n=tP_j+r) = 1.0942 (n=19,k=11)  OK  F>=c_j
+    j=3 P_j=      30 c_j=1.0797: min F_K over 18 n (n=tP_j+r) = 1.1016 (n=60,k=18)  OK  F>=c_j
+    j=4 P_j=     210 c_j=1.2542: min F_K over 18 n (n=tP_j+r) = 1.4110 (n=420,k=42)  OK  F>=c_j
+    j=5 P_j=    2310 c_j=1.3215: min F_K over 18 n (n=tP_j+r) = 1.5677 (n=4620,k=210)  OK  F>=c_j
+    j=6 P_j=   30030 c_j=1.3578: min F_K over 18 n (n=tP_j+r) = 1.7637 (n=90090,k=42)  OK  F>=c_j
+    j=7 P_j=  510510 c_j=1.3719: min F_K over 18 n (n=tP_j+r) = 1.7526 (n=1531530,k=546)  OK  F>=c_j

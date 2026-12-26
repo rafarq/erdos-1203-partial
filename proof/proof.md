@@ -1,0 +1,387 @@
+# Erdős Problem #1203 — partial results and obstruction analysis
+
+**Author:** Rafael Antonio Roa Hernández (with computational assistance)
+**Date:** 2026-12-26
+
+## 0. Statement, notation, and summary
+
+Let $\omega(n)$ denote the number of **distinct** prime divisors of $n$, and set
+$$g(k) \;=\; \frac{\log\log k}{\log k}\qquad(k\ge 2),\qquad
+F(n)\;=\;\sup_{k\ge 1}\ \omega(n+k)\,g(k).$$
+All logarithms are natural (this matches the formalization in
+`formal-conjectures/.../1203.lean`, which uses `Real.log`, and the classical
+normalization $\limsup_m \omega(m)\frac{\log\log m}{\log m}=1$).
+
+**Erdős #1203.** Prove that $F(n)\to\infty$ as $n\to\infty$.
+
+The problem records as *easy* that $F(n)\ge 1-o(1)$, i.e. $\liminf_n F(n)\ge 1$.
+This document establishes the following, each with a complete and auditable
+proof.
+
+- **Theorem 1 (unconditional, every $n$).** $F(n)\ge 1.384$ for *every* $n\ge 1$.
+  More precisely $\displaystyle \liminf_n F(n)\ \ge\ c^\*:=\sup_{m\ge 2}\omega(m)\,g(m)
+  = \max_{r\ge1} r\,g(P_r) = 9\,g(P_9)=1.384013\ldots$, where $P_r=\prod_{i\le r}p_i$
+  is the $r$‑th primorial. This strictly improves the recorded bound
+  $\liminf_n F(n)\ge 1$.
+
+- **Theorem 2 (unconditional, Størmer refinement).**
+  $\displaystyle \liminf_n F(n)\ \ge\ \sup_{j\ge1}(j+1)\,g(2P_j) = 7\,g(2P_6) = 1.5257\ldots$
+  This uses Størmer's theorem on consecutive smooth numbers.
+
+- **Theorem 3 (density one, $\to\infty$).** For almost all $n$ (a set of natural
+  density $1$), $F(n)\ge\big(\tfrac1e-o(1)\big)\log\log n$; in particular
+  $F(n)\to\infty$ along a density‑one sequence. The exceptional set
+  $\{n\le x: F(n)\le \delta\log\log x\}$ has size $O(x/\log\log x)$ for fixed
+  $\delta<1/e$ (Turán), and $\ll_\delta x(\log x)^{-Q+o(1)}$ via large deviations.
+
+- **Proposition 4 (equivalence and obstruction).** $F(n)\to\infty$ is
+  *equivalent* to a multiplicative "dual #679" statement; the constructions of
+  Tao–Teräväinen and Lau operate in the opposite direction and, even there, fall
+  short of the required $\log k/\log\log k$ normalization by a factor
+  $\log\log k$. We make the exact gap precise and explain why the unconditional
+  all‑$n$ case is open.
+
+Throughout, $p_i$ is the $i$‑th prime, $P_r=\prod_{i=1}^r p_i$,
+$\vartheta(x)=\sum_{p\le x}\log p$ (so $\log P_r=\vartheta(p_r)$), and
+$\pi(x)$ is the prime‑counting function.
+
+---
+
+## 1. Elementary properties of $g$
+
+**Lemma 1.1.** On $k\ge 2$ the function $g(k)=\frac{\log\log k}{\log k}$
+satisfies:
+1. $g(k)<0$ for $k=2$, $g(k)>0$ for $k\ge3$;
+2. $g$ is strictly increasing on $[3,15]$ and strictly decreasing on
+   $[16,\infty)$; its maximum over integers is $g(15)=0.3678768\ldots$
+   (continuous maximum $1/e=0.3678794\ldots$ at $k=e^{e}=15.154\ldots$);
+3. $g(k)\to 0$ as $k\to\infty$.
+
+*Proof.* Write $u=\log k>0$ and $h(u)=\frac{\log u}{u}$, so $g(k)=h(\log k)$.
+Then $h(u)>0\iff u>1\iff k>e$, giving (1) (since $k\ge3\Rightarrow u\ge\log3>1$,
+and $k=2\Rightarrow u=\log2<1$ so $\log u<0$). Also
+$h'(u)=\frac{1-\log u}{u^2}$, which is $>0$ for $u<e$ and $<0$ for $u>e$, i.e.
+$h$ increases for $k<e^{e}=15.154$ and decreases for $k>e^{e}$. On integers the
+maximum is therefore at $k=15$ or $k=16$; direct evaluation gives
+$g(15)=0.3678768\ldots>g(16)=0.3678256\ldots$. Finally $h(u)\to0$ as
+$u\to\infty$, giving (3). $\qquad\blacksquare$
+
+The key qualitative point: $g$ is **decreasing** for $k\ge16$, so *smaller $k$
+is better* once we are past the tiny initial range.
+
+---
+
+## 2. Theorem 1: an unconditional constant $>1$ for every $n$
+
+### 2.1 The modulus lemma
+
+**Lemma 2.1 (nearest multiple in a shifted window).** Let $M\ge 2$ be an
+integer. For every $n\ge 1$ there is an integer $k$ with
+$$16\le k\le 15+M,\qquad M\mid n+k.$$
+Consequently $\omega(n+k)\ge\omega(M)$ and
+$$F(n)\ \ge\ \omega(M)\,g(15+M).$$
+
+*Proof.* The half‑open interval $(n+15,\;n+15+M]$ has length $M$, so it contains
+exactly one multiple of $M$, say $n+k$ with $k\in(15,15+M]$, i.e.
+$16\le k\le 15+M$. Since $M\mid n+k$, every prime divisor of $M$ divides $n+k$,
+hence $\omega(n+k)\ge\omega(M)$. Because $16\le k\le 15+M$ and $g$ is decreasing
+on $[16,\infty)$ (Lemma 1.1(2)), we have $g(k)\ge g(15+M)$. Therefore
+$F(n)\ge\omega(n+k)\,g(k)\ge\omega(M)\,g(15+M)$. $\qquad\blacksquare$
+
+The shift by $15$ is a harmless device that guarantees $k\ge16$, so that $g(k)$
+is controlled by the single value $g(15+M)$ and we never land on the
+small‑$k$ region where $g$ is tiny. For the $M$ we use, $15+M$ and $M$ are
+indistinguishable to all displayed precision.
+
+### 2.2 Optimizing the modulus
+
+**Lemma 2.2.** $\displaystyle \sup_{m\ge 2}\omega(m)\,g(m)=\max_{r\ge1} r\,g(P_r)$,
+and this maximum equals $9\,g(P_9)=1.384013\ldots$, attained at
+$r=9$, $P_9=2\cdot3\cdots23=223092870$.
+
+*Proof.* Fix $r$ and consider all $m$ with $\omega(m)=r$. Among these the
+smallest is the primorial $P_r$ (any integer with $r$ distinct prime factors is
+$\ge p_1\cdots p_r=P_r$). Since $g$ is eventually strictly decreasing and
+$P_r\ge16$ for $r\ge4$, we have $g(m)\le g(P_r)$ for every $m\ge P_r$ with
+$\omega(m)=r$ (for $r\le3$ one checks the finitely many cases directly). Hence
+$\sup\{\omega(m)g(m):\omega(m)=r\}=r\,g(P_r)$, and taking the sup over $r$ gives
+the first claim. The numerical maximization of $r\,g(P_r)$, with
+$\log P_r=\vartheta(p_r)=\sum_{i\le r}\log p_i$ computed exactly, is carried out
+in `experiments/primorial_constant.py`; the sequence
+$$r\,g(P_r):\quad 1.080\,(r{=}3),\ 1.254,\ 1.322,\ 1.358,\ 1.372,\ 1.381,\
+\boxed{1.384013}\,(r{=}9),\ 1.380,\ 1.378,\dots$$
+increases to a maximum at $r=9$ and then decreases monotonically toward $1$.
+$\qquad\blacksquare$
+
+That $r\,g(P_r)\to 1$ as $r\to\infty$ is the classical max‑order fact
+$\omega(P_r)\sim\log P_r/\log\log P_r$ (equivalently
+$\limsup_m\omega(m)g(m)=1$): by the prime number theorem
+$\log P_r=\vartheta(p_r)\sim p_r\sim r\log r$ and $\log\log P_r\sim\log r$, so
+$r\,g(P_r)=r\frac{\log\log P_r}{\log P_r}\sim\frac{r\log r}{r\log r}=1$. The point
+of Lemma 2.2 is that the **pointwise supremum** (as opposed to the limit) is a
+genuine constant $c^\*=1.384013>1$, realized at the *finite* index $r=9$.
+
+### 2.3 Theorem 1
+
+**Theorem 1.** For every $n\ge 1$,
+$$F(n)\ \ge\ 9\,g(P_9+15)\ =\ 1.384013\ldots\ >\ 1.$$
+In particular $\displaystyle\liminf_{n\to\infty}F(n)\ge c^\*=1.384013$, which
+strictly improves the known bound $\liminf_n F(n)\ge 1$.
+
+*Proof.* Apply Lemma 2.1 with $M=P_9$, whose nine prime factors give
+$\omega(P_9)=9$. We obtain a $k\in[16,15+P_9]$ with $P_9\mid n+k$, hence
+$F(n)\ge 9\,g(15+P_9)$. Numerically $\log(P_9+15)=19.22310\ldots$ and
+$g(P_9+15)=0.1537792\ldots$, so $9\,g(P_9+15)=1.384013\ldots>1$. $\qquad\blacksquare$
+
+**Remark 1 (why the "standard" bound is only $1-o(1)$).** The usual easy
+argument chooses a primorial near $n$ whose index grows with $n$ (i.e. $r\to\infty$)
+and obtains $F(n)\ge r\,g(P_r)\to 1$. Theorem 1 observes that one should instead
+freeze the index at the *optimal* finite value $r=9$. Nothing deeper is involved;
+the improvement is a one‑line optimization, but the resulting constant
+$c^\*=\sup_m\omega(m)g(m)$ is exactly the "finite max‑order constant" and is the
+correct description of what the divisibility (CRT) method alone can deliver.
+
+**Remark 2 (we do not compute the exact liminf).** Theorem 1 gives a lower bound
+for $\liminf_n F(n)$. We do **not** claim $\liminf_n F(n)=c^\*$; determining the
+exact value would require understanding the integers $n$ for which no shift beats
+the bare primorial term, which are exactly the adversarial integers of §5.
+
+---
+
+## 3. Theorem 2: a Størmer-type refinement
+
+The bound of Theorem 1 uses only that $n+k$ is divisible by $P_j$, i.e.
+$\omega(n+k)\ge j$. We can gain **one** extra prime factor, uniformly for large
+$n$, from the cofactor.
+
+**Størmer's theorem** (C. Størmer, 1897; see also Lehmer 1964). For any finite
+set of primes $S$, there are only finitely many integers $q\ge1$ such that both
+$q$ and $q+1$ are $S$‑smooth (have all prime factors in $S$).
+
+**Theorem 2.** For every fixed $j\ge1$ and all sufficiently large $n$ there is
+$k\in[16,\,15+2P_j]$ with $\omega(n+k)\ge j+1$; consequently
+$$\liminf_{n\to\infty}F(n)\ \ge\ \sup_{j\ge1}(j+1)\,g(2P_j)\ =\ 7\,g(2P_6)\ =\ 1.5257\ldots,$$
+the supremum being attained at $j=6$, $P_6=30030$.
+
+*Proof.* Fix $j$ and put $M=P_j$, $S=\{p_1,\dots,p_j\}$. The window
+$(n+15,\,n+15+2M]$ has length $2M$ and hence contains exactly two multiples of
+$M$, namely $M q$ and $M(q+1)$ for the integer $q=\lceil(n+16)/M\rceil$; their
+cofactors $q$ and $q+1$ are **consecutive**. By Størmer's theorem there is a
+constant $Q_0=Q_0(j)$ such that if $q>Q_0$ then $q$ and $q+1$ are not both
+$S$‑smooth; i.e. at least one of them has a prime factor $>p_j$. For
+$n>M\cdot Q_0$ we have $q\ge n/M>Q_0$, so (say) $M(q+\epsilon)$ with
+$\epsilon\in\{0,1\}$ has a prime factor $p>p_j$ in its cofactor. Since $p\notin S$
+while all of $p_1,\dots,p_j\mid M(q+\epsilon)$, we get
+$\omega\big(M(q+\epsilon)\big)\ge j+1$. This multiple equals $n+k$ with
+$k\in[16,15+2M]$, and $g(k)\ge g(15+2M)$ by monotonicity, so
+$F(n)\ge(j+1)g(15+2M)$. Letting $n\to\infty$ gives
+$\liminf_n F(n)\ge(j+1)g(2P_j)$ for every $j$ (the $+15$ is negligible), and
+taking the sup over $j$ gives the stated constant; the numerical maximization
+(in `experiments/constants_and_stormer.py`) yields $7\,g(2P_6)=1.5257$. $\qquad\blacksquare$
+
+**Remark 3 (why the Størmer gain stops at $+1$).** To force $j+2$ distinct
+primes one would need, among a *bounded* number $T$ of consecutive cofactors
+$q,q+1,\dots,q+T-1$, one integer with $\ge 2$ prime factors exceeding $p_j$.
+Integers with at most one prime factor $>p_j$ (smooth numbers, and smooth numbers
+times a single large prime) are *not* a finite set among the integers, and they
+occur with positive frequency in every long enough interval; guaranteeing a
+cofactor with $\ge2$ large primes in a bounded window is itself a short‑interval
+"$\omega$ is large" statement — i.e. a miniature of Problem #1203 — and is **not**
+provable by Størmer's theorem. This is the precise reason the elementary method
+saturates at a constant: see §5. (The non‑rigorous pattern
+$\sup_j(j+s)g\big((s+1)P_j\big)$ for $s=2,3,4$ would give $1.73,1.98,2.24$, but
+the required smoothness‑avoidance is exactly what fails.)
+
+---
+
+## 4. Theorem 3: $F(n)\to\infty$ for almost all $n$
+
+Here "almost all" means: outside a set of natural density $0$. We emphasize
+that this is a statement about a **density‑one** set of $n$, strictly weaker than
+the all‑$n$ conjecture; the difficulty of #1203 lives entirely in the density‑zero
+exceptional set (§5).
+
+**Theorem 3.** For every $\varepsilon>0$,
+$$\#\Big\{n\le x:\ F(n)<(1-\varepsilon)\,g(15)\,\log\log x\Big\}\ =\ o(x)\qquad(x\to\infty).$$
+Since $g(15)=0.3678768\ldots=\tfrac1e-O(10^{-6})$, for almost all $n$ we have
+$F(n)\ge\big(\tfrac1e-o(1)\big)\log\log n\to\infty$.
+
+*Proof.* Fix the shift $k_0=15$, so by Lemma 1.1 $g(15)>0$ is the maximal value
+of $g$ on integers. Trivially
+$$F(n)\ \ge\ \omega(n+15)\,g(15).\tag{4.1}$$
+By Turán's inequality (the second‑moment form of Hardy–Ramanujan),
+$$\sum_{m\le y}\big(\omega(m)-\log\log y\big)^2\ \ll\ y\log\log y.$$
+Applying it to $y=x+15$ and discarding the finitely many $m\le15$,
+$$\sum_{n\le x}\big(\omega(n+15)-\log\log x\big)^2
+=\sum_{15<m\le x+15}\big(\omega(m)-\log\log x\big)^2\ \ll\ x\log\log x,$$
+where we also used $\log\log(x+15)=\log\log x+o(1)$. Hence, by Chebyshev, for any
+$\varepsilon>0$,
+$$\#\big\{n\le x:\ \omega(n+15)<(1-\varepsilon)\log\log x\big\}
+\le\frac{\sum_{n\le x}(\omega(n+15)-\log\log x)^2}{(\varepsilon\log\log x)^2}
+\ \ll\ \frac{x\log\log x}{\varepsilon^2(\log\log x)^2}
+=\frac{x}{\varepsilon^2\log\log x}=o(x).\tag{4.2}$$
+Outside this $o(x)$ set, $\omega(n+15)\ge(1-\varepsilon)\log\log x$, and (4.1)
+gives $F(n)\ge(1-\varepsilon)g(15)\log\log x$. For $n\in(\sqrt x,x]$ one has
+$\log\log x=\log\log n+o(1)$, so after a dyadic decomposition the claim follows,
+including $F(n)\ge(\tfrac1e-o(1))\log\log n$ for almost all $n$. $\qquad\blacksquare$
+
+**Refinement (smaller exceptional set).** The bound (4.2) can be improved by a
+large‑deviation estimate. For fixed $\delta\in(0,1)$, the classical count
+$$\#\{m\le x:\ \omega(m)\le\delta\log\log x\}\ \ll_\delta\ x(\log x)^{-Q(\delta)+o(1)},
+\qquad Q(\delta)=\delta\log\delta-\delta+1>0,$$
+(this follows from Hardy–Ramanujan's bound $\pi_k(x)\ll \frac{x}{\log x}\frac{(\log\log x+C)^{k-1}}{(k-1)!}$
+summed over $k\le\delta\log\log x$ with a Chernoff bound for the Poisson tail;
+see Norton 1976, Pomerance). Applied with the shift $k_0=15$ this gives, for
+fixed $\delta<1/e$,
+$$\#\{n\le x:\ F(n)\le\delta\log\log x\}\ \le\ \#\{n\le x:\ \omega(n+15)\le(\delta/g(15))\log\log x\}\ \ll\ x(\log x)^{-Q+o(1)},$$
+i.e. an exceptional set that is smaller than $x$ by a power of $\log x$; letting
+$\delta\to0$ one can take the exponent arbitrarily close to $Q(0^+)=1$, so the
+exceptional set is $\ll x(\log x)^{-1+o(1)}$ while still forcing
+$F(n)\to\infty$ off it (e.g. with $\delta=1/\log\log\log x$). This is as small an
+exceptional set as a *single fixed shift* can yield; a window of shifts could in
+principle reduce it further, but cannot reach the empty set — see §5. $\qquad\blacksquare$
+
+The numerics in `experiments/normal_order_growth.py` corroborate Theorem 3:
+across dyadic ranges up to $2^{24}$, the mean of $\omega(n+15)$ tracks
+$\log\log n$ (with the expected Mertens shift) and the fraction of $n$ with
+$\omega(n+15)<\tfrac12\log\log n$ decreases. (The growth is glacial because
+$\log\log n$ is; e.g. $\log\log(10^{300})\approx 6.5$. This is a feature of the
+true asymptotics, not a defect of the bound.)
+
+---
+
+## 5. Proposition 4: equivalence with a dual #679, and the exact obstruction
+
+### 5.1 An exact reformulation
+
+**Proposition 4.1.** $F(n)\to\infty$ as $n\to\infty$ **if and only if** for every
+constant $B>0$ the set
+$$E_B\ :=\ \Big\{n\ge1:\ \omega(n+k)\le B\,\tfrac{\log k}{\log\log k}\ \text{for all }k\ge3\Big\}$$
+is finite.
+
+*Proof.* For $k\ge3$ we have $g(k)>0$ and $\frac1{g(k)}=\frac{\log k}{\log\log k}$;
+for $k\in\{1,2\}$ the term $\omega(n+k)g(k)$ is $\le0$ and never affects the
+supremum. Hence
+$$F(n)\le B\iff \forall k\ge3:\ \omega(n+k)g(k)\le B\iff
+\forall k\ge3:\ \omega(n+k)\le B\tfrac{\log k}{\log\log k}\iff n\in E_B.$$
+Thus $\{n:F(n)\le B\}=E_B$. Now $F(n)\to\infty\iff$ for every $B$ the set
+$\{n:F(n)\le B\}$ is finite $\iff$ every $E_B$ is finite. $\qquad\blacksquare$
+
+So #1203 asserts precisely: **one cannot keep $\omega(n+k)$ below
+$B\frac{\log k}{\log\log k}$ for all $k$, for infinitely many $n$, for any fixed
+$B$.** The normalization $\frac{\log k}{\log\log k}$ is the exact maximal order of
+$\omega$ at argument $k$; the assertion is that $\omega$ near an arbitrary $n$
+cannot be suppressed all the way down to a bounded multiple of this maximal‑order
+scale, simultaneously for all $k$.
+
+### 5.2 Where the known machinery sits
+
+Two recent constructions produce integers $n$ with small $\omega$ on long ranges:
+
+- **Tao–Teräväinen** (arXiv:2512.01739, Theorem 1.1, resolving Erdős #248):
+  there are infinitely many $n$ with $\omega(n+k)\le\Omega(n+k)\le C k$ for all
+  $k\ge1$, via a high‑dimensional Maynard‑type sieve and a second/fourth‑moment
+  (probabilistic) argument.
+- **Lau** (arXiv:2604.15042): infinitely many $n$ with $\omega(n+k)\ll\log k$
+  for all $k\ge2$, a quantitative refinement of the same method.
+
+These are the closest available "hammers," but they do **not** touch
+Proposition 4.1, for two independent reasons.
+
+1. **Wrong normalization (a $\log\log k$ gap).** Lau's bound
+   $\omega(n+k)\le C\log k$ says $n\in E_B$ only with
+   $B=B(k)\asymp C\log\log k\to\infty$ — not with any *fixed* $B$. Equivalently,
+   for Lau's $n$,
+   $$\omega(n+k)\,g(k)\ \le\ C\log k\cdot\frac{\log\log k}{\log k}=C\log\log k,$$
+   which does **not** bound $F(n)$ (it grows with $k$), so these $n$ are not even
+   shown to have bounded $F$. To place an $n$ in some fixed $E_B$ one would need
+   $\omega(n+k)\le B\frac{\log k}{\log\log k}$ — a bound a factor $\log\log k$
+   *stronger* than Lau's. Tao–Teräväinen themselves flag exactly this
+   $\frac{\log k}{\log\log k}$ normalization (their Remark 1.2, Erdős #679) as
+   "beyond the capability of our methods."
+
+2. **Wrong direction.** Even granting the normalization, Tao–Teräväinen/Lau prove
+   **upper** bounds on $\omega$ (they *suppress* prime factors). Proving
+   $F(n)\to\infty$ requires, for *every* $n$, a **lower** bound: some $k$ with
+   $\omega(n+k)\ge B\frac{\log k}{\log\log k}$, $B\to\infty$.
+
+### 5.3 Why the elementary lower‑bound method saturates
+
+The only unconditional tool producing lower bounds on $\omega(n+k)$ is
+divisibility (CRT/primorials), used in §§2–3 and in the formally‑verified
+refutation of the additive strengthening of #679 ("DottedCalculator"; Lean proof
+in `AItoBit/erdos-679-additive-refutation`). That refutation shows
+$$\forall C,K\ \ \forall^{\infty} n\ \ \exists k\in(K,n):\quad
+\omega(n-k)\ \ge\ \frac{\log k}{\log\log k}+C,$$
+i.e. an **additive** excess $C$ over the maximal‑order scale, by taking $n-k$ to
+be a multiple of a primorial $P_m$ with $k$ in a fixed window. In the
+**multiplicative** normalization of #1203 this very construction gives only
+$$\omega(n+k)\,g(k)\ \ge\ \Big(\tfrac{\log k}{\log\log k}+C\Big)g(k)
+= 1+C\,g(k)=1+C\,\frac{\log\log k}{\log k}\ \xrightarrow[k\to\infty]{}\ 1,$$
+because the witnessing $k$ is of size $\approx P_m$, so $g(k)\to0$ kills the
+additive gain. This is the quantitative reason the primorial method yields
+$\liminf F(n)\ge c^\*$ (Theorem 1) and, with the one‑prime Størmer gain,
+$\ge 1.5257$ (Theorem 2), but **cannot** reach $\infty$: a multiplicative factor
+$B\to\infty$ requires $\omega(n+k)\gg\frac{\log k}{\log\log k}$ at a $k$ with
+$\log k=o(\omega(n+k)\log\log k)$, i.e. the forced primes must be accompanied by
+an *unbounded* number of extra prime factors from the cofactor **at a controlled
+small $k$** — precisely the resource that the adversarial $n$ of
+Tao–Teräväinen/Lau (small $\omega$ in all short intervals) deny.
+
+### 5.4 Conclusion (deliverable (c))
+
+Problem #1203 for **all** $n$ is open, and lies exactly in the gap described
+above. Concretely, a proof would require **one** of:
+
+- an unconditional lower bound on the maximal $\omega$ in short intervals valid
+  for **every** $n$ (Turán, §4, gives this only for almost all $n$) — i.e. an
+  "anti‑sieve" theorem showing $\omega$ near an arbitrary $n$ cannot be held
+  below $B\frac{\log k}{\log\log k}$ for all $k$ for any fixed $B$; or
+- a proof that the Maynard‑type sieve‑weight constructions of
+  Tao–Teräväinen/Lau provably **cannot** be sharpened from $\omega(n+k)\ll\log k$
+  to $\omega(n+k)\le B\frac{\log k}{\log\log k}$ (the $\log\log k$ gap), which
+  would make $E_B$ finite for every $B$.
+
+Neither is available in the current literature: the sieve+moment method produces
+upper bounds and is explicitly stated by its authors to stop a $\log\log k$ factor
+short of the required normalization, while the elementary CRT method produces
+lower bounds that saturate at the constant $c^\*$ (Theorems 1–2). This is the
+precise sense in which #1203 requires a tool that does not yet exist.
+
+---
+
+## 6. What is proved vs. what is conjectured
+
+- **Proved, unconditional, every $n$:** $F(n)\ge 1.384013$ (Theorem 1).
+- **Proved, unconditional, liminf:** $\liminf_n F(n)\ge 1.5257$ (Theorem 2, via
+  Størmer).
+- **Proved, density one:** $F(n)\ge(\tfrac1e-o(1))\log\log n\to\infty$ for almost
+  all $n$ (Theorem 3), with explicit exceptional‑set bounds.
+- **Proved, structural:** $F(n)\to\infty\iff$ every $E_B$ is finite
+  (Proposition 4.1), with a precise account of why Tao–Teräväinen/Lau and the
+  elementary CRT method each fall short (§5).
+- **Open (the conjecture):** $F(n)\to\infty$ for all $n$. Equivalent to the dual
+  multiplicative #679 of §5.1.
+
+All numerical claims are reproduced by the scripts in `experiments/` (outputs
+saved alongside). Numbers below are computed, not asserted:
+$c^\*=9g(P_9)=1.384013$ at $P_9=223092870$; Størmer constant $7g(2P_6)=1.52566$
+at $P_6=30030$; $g(15)=0.3678768$.
+
+### References
+
+- P. Erdős, *Some unconventional problems in number theory*, Acta Math. Acad.
+  Sci. Hungar. **33** (1979), 71–80. (Source of #679.)
+- G. H. Hardy and S. Ramanujan, *The normal number of prime factors of a number
+  $n$*, Quart. J. Math. **48** (1917), 76–92.
+- P. Turán, *On a theorem of Hardy and Ramanujan*, J. London Math. Soc. **9**
+  (1934), 274–276.
+- C. Størmer, *Quelques théorèmes sur l'équation de Pell $x^2-Dy^2=\pm1$ et leurs
+  applications*, Skr. Norske Vid.-Akad. Kristiania I (1897); D. H. Lehmer, *On a
+  problem of Størmer*, Illinois J. Math. **8** (1964), 57–79.
+- K. K. Norton, *On the number of restricted prime factors of an integer I*,
+  Illinois J. Math. **20** (1976), 681–705.
+- T. Tao and J. Teräväinen, *Quantitative correlations and some problems on prime
+  factors of consecutive integers*, arXiv:2512.01739 (2025).
+- C. F. Lau, *On the number of prime factors of consecutive integers*,
+  arXiv:2604.15042 (2026).

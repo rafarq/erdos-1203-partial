@@ -1,0 +1,34 @@
+(1) c* = sup_m omega(m) loglog m/log m  (smallest m with omega=r is P_r):
+    MAX = 1.384013 at r=9  (P_9, log P = 19.2231, P ~ 2.2309e+08)
+    all-n guaranteed (window [16,15+P_r]): F(n) >= 9*g(P_9+15) = 1.384013 for ALL n>=1
+    P_9 = 223092870
+
+(2) Stormer refinement  sup_j (j+1) g(2 P_j + 15)  (liminf, n large):
+    j= 1 P_j=         2 (j+1)g(2P_j+15) = 0.733531
+    j= 2 P_j=         6 (j+1)g(2P_j+15) = 1.085606
+    j= 3 P_j=        30 (j+1)g(2P_j+15) = 1.355116
+    j= 4 P_j=       210 (j+1)g(2P_j+15) = 1.484886
+    j= 5 P_j=      2310 (j+1)g(2P_j+15) = 1.516205
+    j= 6 P_j=     30030 (j+1)g(2P_j+15) = 1.525663
+    j= 7 P_j=    510510 (j+1)g(2P_j+15) = 1.519072
+    j= 8 P_j=   9699690 (j+1)g(2P_j+15) = 1.512572
+    j= 9 P_j= 223092870 (j+1)g(2P_j+15) = 1.502058
+    j=10 P_j=6469693230 (j+1)g(2P_j+15) = 1.487111
+    j=11 P_j=200560490130 (j+1)g(2P_j+15) = 1.475580
+    j=12 P_j=7420738134810 (j+1)g(2P_j+15) = 1.462558
+    MAX (Stormer liminf bound) = 1.525663 at j=6
+    vs plain c* = 1.384013
+
+(2b) hypothetical (j+s)g((s+1)P_j+15) for s=1..4 (NOT all rigorous for s>=2):
+    s=1: max 1.5257 at j=6
+    s=2: max 1.7316 at j=4
+    s=3: max 1.9801 at j=4
+    s=4: max 2.2352 at j=3
+
+(3) Large-deviation rate Q(delta)=delta log delta - delta + 1:
+    delta=0.1: Q=0.6697  (exceptional set <= x (log x)^(-0.670+o(1)))
+    delta=0.2: Q=0.4781  (exceptional set <= x (log x)^(-0.478+o(1)))
+    delta=0.3: Q=0.3388  (exceptional set <= x (log x)^(-0.339+o(1)))
+    delta=0.5: Q=0.1534  (exceptional set <= x (log x)^(-0.153+o(1)))
+    delta=0.7: Q=0.0503  (exceptional set <= x (log x)^(-0.050+o(1)))
+    delta=0.9: Q=0.0052  (exceptional set <= x (log x)^(-0.005+o(1)))
