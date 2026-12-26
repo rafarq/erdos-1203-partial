@@ -229,7 +229,7 @@ cofactor with $\ge2$ large primes in a bounded window is itself a short‑interv
 "$\omega$ is large" statement — i.e. a miniature of Problem #1203 — and is **not**
 provable by Størmer's theorem. This is the precise reason the elementary method
 saturates at a constant: see §5. (The non‑rigorous pattern
-$\sup_j(j+s)g\big((s+1)P_j\big)$ for $s=2,3,4$ would give $1.73,1.98,2.24$, but
+$\sup_j(j+s)g\big((s+1)P_j+15\big)$ for $s=2,3,4$ would give $1.73,1.98,2.24$, but
 the required smoothness‑avoidance is exactly what fails.)
 
 ---
