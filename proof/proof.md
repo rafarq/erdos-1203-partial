@@ -7,10 +7,24 @@
 
 Let $\omega(n)$ denote the number of **distinct** prime divisors of $n$, and set
 $$g(k) \;=\; \frac{\log\log k}{\log k}\qquad(k\ge 2),\qquad
-F(n)\;=\;\sup_{k\ge 1}\ \omega(n+k)\,g(k).$$
+F(n)\;=\;\sup_{k\ge 2}\ \omega(n+k)\,g(k).$$
 All logarithms are natural (this matches the formalization in
 `formal-conjectures/.../1203.lean`, which uses `Real.log`, and the classical
 normalization $\limsup_m \omega(m)\frac{\log\log m}{\log m}=1$).
+
+**Convention at small $k$.** The function $g(k)=\log\log k/\log k$ is *not* defined
+at $k=1$ (there $\log k=0$ and $\log\log k=\log 0=-\infty$, so $g(1)$ is the
+indeterminate $-\infty/0$); we therefore take the supremum defining $F(n)$ over
+$k\ge 2$. This is harmless and agrees with the official Lean formalization, which
+writes $F(n)=\sup_{k\in\mathbb N}\omega(n+k)\,g(k)$ but under Mathlib's conventions
+$\log 0=0$ and $x/0=0$: there the $k=0$ and $k=1$ terms both equal
+$\omega(n+k)\cdot\big(\log(\log k)/\log k\big)=\omega(n+k)\cdot(0/0)=0$, and the
+$k=2$ term is negative since $g(2)=\log\log 2/\log 2<0$. Because for every $n\ge1$
+there is a $k\ge3$ with $\omega(n+k)\ge1$ and $g(k)>0$ (Lemma 1.1), we always have
+$F(n)>0$; hence none of the terms $k\in\{0,1,2\}$ ever affects the supremum, and
+restricting to $k\ge2$ changes nothing. (Equivalently one may set
+$g(1):=\lim_{k\to1^+}g(k)=-\infty$ — the limit is $-\infty$ because
+$\log\log k\to-\infty$ while $\log k\to0^+$ — which gives the same $F(n)$.)
 
 **Erdős #1203.** Prove that $F(n)\to\infty$ as $n\to\infty$.
 
@@ -25,14 +39,15 @@ proof.
   $\liminf_n F(n)\ge 1$.
 
 - **Theorem 2 (unconditional, Størmer refinement).**
-  $\displaystyle \liminf_n F(n)\ \ge\ \sup_{j\ge1}(j+1)\,g(2P_j) = 7\,g(2P_6) = 1.5257\ldots$
+  $\displaystyle \liminf_n F(n)\ \ge\ \sup_{j\ge1}(j+1)\,g(2P_j+15) = 7\,g(2P_6+15) = 1.5257\ldots$
   This uses Størmer's theorem on consecutive smooth numbers.
 
 - **Theorem 3 (density one, $\to\infty$).** For almost all $n$ (a set of natural
   density $1$), $F(n)\ge\big(\tfrac1e-o(1)\big)\log\log n$; in particular
   $F(n)\to\infty$ along a density‑one sequence. The exceptional set
   $\{n\le x: F(n)\le \delta\log\log x\}$ has size $O(x/\log\log x)$ for fixed
-  $\delta<1/e$ (Turán), and $\ll_\delta x(\log x)^{-Q+o(1)}$ via large deviations.
+  $\delta<g(15)$ (Turán), and $\ll_\delta x(\log x)^{-Q(\delta/g(15))+o(1)}$ via large
+  deviations.
 
 - **Proposition 4 (equivalence and obstruction).** $F(n)\to\infty$ is
   *equivalent* to a multiplicative "dual #679" statement; the constructions of
@@ -63,7 +78,7 @@ and $k=2\Rightarrow u=\log2<1$ so $\log u<0$). Also
 $h'(u)=\frac{1-\log u}{u^2}$, which is $>0$ for $u<e$ and $<0$ for $u>e$, i.e.
 $h$ increases for $k<e^{e}=15.154$ and decreases for $k>e^{e}$. On integers the
 maximum is therefore at $k=15$ or $k=16$; direct evaluation gives
-$g(15)=0.3678768\ldots>g(16)=0.3678256\ldots$. Finally $h(u)\to0$ as
+$g(15)=0.3678768\ldots>g(16)=0.3678084\ldots$. Finally $h(u)\to0$ as
 $u\to\infty$, giving (3). $\qquad\blacksquare$
 
 The key qualitative point: $g$ is **decreasing** for $k\ge16$, so *smaller $k$
@@ -99,13 +114,35 @@ indistinguishable to all displayed precision.
 and this maximum equals $9\,g(P_9)=1.384013\ldots$, attained at
 $r=9$, $P_9=2\cdot3\cdots23=223092870$.
 
-*Proof.* Fix $r$ and consider all $m$ with $\omega(m)=r$. Among these the
-smallest is the primorial $P_r$ (any integer with $r$ distinct prime factors is
-$\ge p_1\cdots p_r=P_r$). Since $g$ is eventually strictly decreasing and
-$P_r\ge16$ for $r\ge4$, we have $g(m)\le g(P_r)$ for every $m\ge P_r$ with
-$\omega(m)=r$ (for $r\le3$ one checks the finitely many cases directly). Hence
-$\sup\{\omega(m)g(m):\omega(m)=r\}=r\,g(P_r)$, and taking the sup over $r$ gives
-the first claim. The numerical maximization of $r\,g(P_r)$, with
+*Proof.* Fix $r$ and set
+$S_r:=\sup\{\omega(m)g(m):\omega(m)=r\}=r\cdot\sup\{g(m):\omega(m)=r\}$. Any integer
+with $r$ distinct prime factors satisfies $m\ge p_1\cdots p_r=P_r$.
+
+*Case $r\ge3$.* Here $P_r\ge P_3=30\ge16$, and $g$ is strictly decreasing on
+$[16,\infty)$ (Lemma 1.1(2)). Every admissible $m\ge P_r\ge16$, so $g(m)\le g(P_r)$
+with equality at $m=P_r$; hence $S_r=r\,g(P_r)$ for all $r\ge3$.
+
+*Cases $r=1,2$ (the primorial is NOT the maximizer).* Since $g$ is *increasing* on
+$[3,15]$ while $P_1=2$ and $P_2=6$ lie in that initial range, the supremum of $g$
+over each of these two classes is attained near the global integer peak
+$k\in\{15,16\}$, not at the primorial:
+- $r=1$ ($m$ a prime power): by unimodality of $g$ (increasing on $[3,15]$,
+  decreasing on $[16,\infty)$) the maximum over prime powers can only be at the two
+  prime powers flanking the peak, $m=13$ and $m=16=2^4$; since
+  $g(13)=0.3672348\ldots<g(16)=0.3678084\ldots$ we get $S_1=g(16)=0.3678084\ldots$
+  (whereas $g(P_1)=g(2)=-0.5288\ldots<0$).
+- $r=2$: the global integer maximum of $g$ is at $m=15=3\cdot5$, and
+  $\omega(15)=2$, so $S_2=2\,g(15)=0.7357536\ldots$ (whereas
+  $2\,g(P_2)=2\,g(6)=0.6510\ldots$).
+
+Both $S_1$ and $S_2$ are far below $c^\*=1.384013$ (indeed below
+$S_3=3\,g(P_3)=3\,g(30)=1.0797\ldots$), so these two classes do not affect the
+overall supremum. Therefore
+$$\sup_{m\ge2}\omega(m)g(m)=\max\big(S_1,\,S_2,\,\max_{r\ge3}r\,g(P_r)\big)
+=\max_{r\ge1}r\,g(P_r),$$
+the last equality holding because the maximum is attained in the range $r\ge3$ —
+where $S_r=r\,g(P_r)$ — and exceeds both $S_1$ and $S_2$. The numerical
+maximization of $r\,g(P_r)$, with
 $\log P_r=\vartheta(p_r)=\sum_{i\le r}\log p_i$ computed exactly, is carried out
 in `experiments/primorial_constant.py`; the sequence
 $$r\,g(P_r):\quad 1.080\,(r{=}3),\ 1.254,\ 1.322,\ 1.358,\ 1.372,\ 1.381,\
@@ -160,8 +197,9 @@ $q$ and $q+1$ are $S$‑smooth (have all prime factors in $S$).
 
 **Theorem 2.** For every fixed $j\ge1$ and all sufficiently large $n$ there is
 $k\in[16,\,15+2P_j]$ with $\omega(n+k)\ge j+1$; consequently
-$$\liminf_{n\to\infty}F(n)\ \ge\ \sup_{j\ge1}(j+1)\,g(2P_j)\ =\ 7\,g(2P_6)\ =\ 1.5257\ldots,$$
-the supremum being attained at $j=6$, $P_6=30030$.
+$$\liminf_{n\to\infty}F(n)\ \ge\ \sup_{j\ge1}(j+1)\,g(2P_j+15)\ =\ 7\,g(2P_6+15)\ =\ 1.5257\ldots,$$
+the supremum being attained at $j=6$, $P_6=30030$. (The window shift $+15$ is kept
+explicit here because it does not disappear in the limit; see the proof.)
 
 *Proof.* Fix $j$ and put $M=P_j$, $S=\{p_1,\dots,p_j\}$. The window
 $(n+15,\,n+15+2M]$ has length $2M$ and hence contains exactly two multiples of
@@ -173,11 +211,13 @@ $n>M\cdot Q_0$ we have $q\ge n/M>Q_0$, so (say) $M(q+\epsilon)$ with
 $\epsilon\in\{0,1\}$ has a prime factor $p>p_j$ in its cofactor. Since $p\notin S$
 while all of $p_1,\dots,p_j\mid M(q+\epsilon)$, we get
 $\omega\big(M(q+\epsilon)\big)\ge j+1$. This multiple equals $n+k$ with
-$k\in[16,15+2M]$, and $g(k)\ge g(15+2M)$ by monotonicity, so
-$F(n)\ge(j+1)g(15+2M)$. Letting $n\to\infty$ gives
-$\liminf_n F(n)\ge(j+1)g(2P_j)$ for every $j$ (the $+15$ is negligible), and
-taking the sup over $j$ gives the stated constant; the numerical maximization
-(in `experiments/constants_and_stormer.py`) yields $7\,g(2P_6)=1.5257$. $\qquad\blacksquare$
+$k\in[16,15+2M]$, and $g(k)\ge g(15+2M)=g(2P_j+15)$ by monotonicity, so
+$F(n)\ge(j+1)g(2P_j+15)$. Letting $n\to\infty$ gives
+$\liminf_n F(n)\ge(j+1)g(2P_j+15)$ for every $j$ — note the window $[16,15+2M]$ is
+fixed independently of $n$, so the $+15$ stays in the bound and must appear in the
+statement — and taking the sup over $j$ gives the stated constant; the numerical
+maximization (in `experiments/constants_and_stormer.py`) yields
+$7\,g(2P_6+15)=1.52566\ldots$, i.e. $1.5257$ to four decimal places. $\qquad\blacksquare$
 
 **Remark 3 (why the Størmer gain stops at $+1$).** To force $j+2$ distinct
 primes one would need, among a *bounded* number $T$ of consecutive cofactors
@@ -211,10 +251,28 @@ of $g$ on integers. Trivially
 $$F(n)\ \ge\ \omega(n+15)\,g(15).\tag{4.1}$$
 By Turán's inequality (the second‑moment form of Hardy–Ramanujan),
 $$\sum_{m\le y}\big(\omega(m)-\log\log y\big)^2\ \ll\ y\log\log y.$$
-Applying it to $y=x+15$ and discarding the finitely many $m\le15$,
+We apply this with $y=x+15$, but Turán centres the sum at $\log\log y$ whereas we
+need it centred at $\log\log x$. Put $\eta:=\log\log(x+15)-\log\log x$; since
+$\log\log(x+15)=\log\log x+o(1)$ we have $\eta=o(1)$ (indeed $\eta\to0$). Expanding
+the square around $\log\log y=\log\log(x+15)$,
+$$\big(\omega(m)-\log\log x\big)^2
+=\big(\omega(m)-\log\log y\big)^2+2\eta\big(\omega(m)-\log\log y\big)+\eta^2,$$
+and summing over $m\le y$ (discarding the finitely many $m\le15$ changes the left
+side by $O(1)$) gives three pieces:
+$$\sum_{15<m\le x+15}\big(\omega(m)-\log\log x\big)^2
+=\underbrace{\sum_{m\le y}\big(\omega(m)-\log\log y\big)^2}_{\ll\,y\log\log y}
+\;+\;2\eta\!\!\sum_{m\le y}\!\big(\omega(m)-\log\log y\big)\;+\;\eta^2\lfloor y\rfloor\;+\;O(1).$$
+The cross term is bounded by Cauchy–Schwarz:
+$$\Big|\sum_{m\le y}\big(\omega(m)-\log\log y\big)\Big|
+\le\Big(\sum_{m\le y}1\Big)^{1/2}\Big(\sum_{m\le y}\big(\omega(m)-\log\log y\big)^2\Big)^{1/2}
+\ll\ y^{1/2}\,(y\log\log y)^{1/2}=y\sqrt{\log\log y},$$
+so $2\eta\sum_{m\le y}(\omega(m)-\log\log y)=o(1)\cdot O\!\big(y\sqrt{\log\log y}\big)$,
+which is of order $o\big(x\sqrt{\log\log x}\big)$ and hence negligible against
+$x\log\log x$; likewise $\eta^2\lfloor y\rfloor=o(1)\cdot O(x)=o(x)$. All three
+pieces are therefore $\ll x\log\log x$, whence
 $$\sum_{n\le x}\big(\omega(n+15)-\log\log x\big)^2
-=\sum_{15<m\le x+15}\big(\omega(m)-\log\log x\big)^2\ \ll\ x\log\log x,$$
-where we also used $\log\log(x+15)=\log\log x+o(1)$. Hence, by Chebyshev, for any
+=\sum_{15<m\le x+15}\big(\omega(m)-\log\log x\big)^2\ \ll\ x\log\log x.$$
+Hence, by Chebyshev, for any
 $\varepsilon>0$,
 $$\#\big\{n\le x:\ \omega(n+15)<(1-\varepsilon)\log\log x\big\}
 \le\frac{\sum_{n\le x}(\omega(n+15)-\log\log x)^2}{(\varepsilon\log\log x)^2}
@@ -231,12 +289,20 @@ $$\#\{m\le x:\ \omega(m)\le\delta\log\log x\}\ \ll_\delta\ x(\log x)^{-Q(\delta)
 \qquad Q(\delta)=\delta\log\delta-\delta+1>0,$$
 (this follows from Hardy–Ramanujan's bound $\pi_k(x)\ll \frac{x}{\log x}\frac{(\log\log x+C)^{k-1}}{(k-1)!}$
 summed over $k\le\delta\log\log x$ with a Chernoff bound for the Poisson tail;
-see Norton 1976, Pomerance). Applied with the shift $k_0=15$ this gives, for
-fixed $\delta<1/e$,
-$$\#\{n\le x:\ F(n)\le\delta\log\log x\}\ \le\ \#\{n\le x:\ \omega(n+15)\le(\delta/g(15))\log\log x\}\ \ll\ x(\log x)^{-Q+o(1)},$$
+see Norton 1976, Pomerance). Apply this with the shift $k_0=15$. Since
+$F(n)\ge\omega(n+15)\,g(15)$ by (4.1), the event $F(n)\le\delta\log\log x$ forces
+$\omega(n+15)\le(\delta/g(15))\log\log x$. For this to land in the large‑deviation
+(power‑saving) regime we need the threshold $\delta/g(15)$ to be $<1$, i.e.
+$$\delta\ <\ g(15)=0.3678768\ldots$$
+Note $g(15)<1/e=0.3678794\ldots$ *strictly* (they differ by $\approx2.6\times10^{-6}$),
+so the sharp condition is $\delta<g(15)$, **not** $\delta<1/e$: for
+$\delta\in[g(15),1/e)$ the threshold $\delta/g(15)\ge1$ and the estimate below is no
+longer a power saving. Under $\delta<g(15)$, writing
+$\delta':=\delta/g(15)\in(0,1)$,
+$$\#\{n\le x:\ F(n)\le\delta\log\log x\}\ \le\ \#\{n\le x:\ \omega(n+15)\le\delta'\log\log x\}\ \ll\ x(\log x)^{-Q(\delta')+o(1)},\qquad Q(\delta')=\delta'\log\delta'-\delta'+1>0,$$
 i.e. an exceptional set that is smaller than $x$ by a power of $\log x$; letting
-$\delta\to0$ one can take the exponent arbitrarily close to $Q(0^+)=1$, so the
-exceptional set is $\ll x(\log x)^{-1+o(1)}$ while still forcing
+$\delta\to0$ (hence $\delta'\to0$) one can take the exponent arbitrarily close to
+$Q(0^+)=1$, so the exceptional set is $\ll x(\log x)^{-1+o(1)}$ while still forcing
 $F(n)\to\infty$ off it (e.g. with $\delta=1/\log\log\log x$). This is as small an
 exceptional set as a *single fixed shift* can yield; a window of shifts could in
 principle reduce it further, but cannot reach the empty set — see §5. $\qquad\blacksquare$
@@ -319,7 +385,16 @@ be a multiple of a primorial $P_m$ with $k$ in a fixed window. In the
 $$\omega(n+k)\,g(k)\ \ge\ \Big(\tfrac{\log k}{\log\log k}+C\Big)g(k)
 = 1+C\,g(k)=1+C\,\frac{\log\log k}{\log k}\ \xrightarrow[k\to\infty]{}\ 1,$$
 because the witnessing $k$ is of size $\approx P_m$, so $g(k)\to0$ kills the
-additive gain. This is the quantitative reason the primorial method yields
+additive gain. The saturation is in fact robust to any *secondary‑term* sharpening
+of the lower bound: if one had
+$$\omega(n+k)\ \ge\ \frac{\log k}{\log\log k}+c\,\frac{\log k}{(\log\log k)^2}$$
+for some fixed $c>0$ — a lower‑order improvement over the maximal‑order term — then
+in the multiplicative normalization
+$$\omega(n+k)\,g(k)\ \ge\ 1+c\,\frac{\log k}{(\log\log k)^2}\cdot\frac{\log\log k}{\log k}
+=1+\frac{c}{\log\log k}\ \xrightarrow[k\to\infty]{}\ 1,$$
+since the witnessing $k$ still has $\log\log k\to\infty$; so even such a
+strengthening leaves the primorial method at $\liminf=1$. This is the quantitative
+reason the primorial method yields
 $\liminf F(n)\ge c^\*$ (Theorem 1) and, with the one‑prime Størmer gain,
 $\ge 1.5257$ (Theorem 2), but **cannot** reach $\infty$: a multiplicative factor
 $B\to\infty$ requires $\omega(n+k)\gg\frac{\log k}{\log\log k}$ at a $k$ with
@@ -365,7 +440,7 @@ precise sense in which #1203 requires a tool that does not yet exist.
 
 All numerical claims are reproduced by the scripts in `experiments/` (outputs
 saved alongside). Numbers below are computed, not asserted:
-$c^\*=9g(P_9)=1.384013$ at $P_9=223092870$; Størmer constant $7g(2P_6)=1.52566$
+$c^\*=9g(P_9)=1.384013$ at $P_9=223092870$; Størmer constant $7g(2P_6+15)=1.52566$
 at $P_6=30030$; $g(15)=0.3678768$.
 
 ### References

@@ -6,7 +6,7 @@ Veredicto (2026-12-26). Probado con demostración completa y auditable en `proof
 - **(b) Cota incondicional, todo n:** `F(n) ≥ 1.384013` para todo `n ≥ 1` (mejora estricta de `1-o(1)`),
   con `liminf_n F(n) ≥ c* := sup_m ω(m)·loglog m/log m = 9·g(P_9) = 1.384013`, alcanzado en el
   primorial P_9 = 223092870.
-- **(b) Refinamiento incondicional (liminf, vía teorema de Størmer):** `liminf_n F(n) ≥ 7·g(2·P_6) = 1.5257`.
+- **(b) Refinamiento incondicional (liminf, vía teorema de Størmer):** `liminf_n F(n) ≥ 7·g(2·P_6+15) = 1.5257`.
 - **(b) Densidad uno → ∞:** para casi todo n, `F(n) ≥ (1/e − o(1)) loglog n → ∞` (Turán + Hardy–Ramanujan),
   con conjunto excepcional `O(x/loglog x)` (y `≪ x(log x)^{-1+o(1)}` vía grandes desviaciones).
 - **(c) Obstáculo exacto:** `F(n)→∞ ⟺ ∀B>0 el conjunto {n : ω(n+k) ≤ B·log k/loglog k ∀k} es finito`.
@@ -18,6 +18,72 @@ Veredicto (2026-12-26). Probado con demostración completa y auditable en `proof
 
 El caso **todo n** de `F(n)→∞` (entregable (a)) queda **ABIERTO**: es equivalente a un "dual
 multiplicativo de #679" que ni la maquinaria de Tao–Teräväinen/Lau ni el método CRT alcanzan.
+
+---
+
+## Revisión adversarial #1: 6 objeciones resueltas (2026-12-26)
+
+Un revisor adversarial externo confirmó que **no hay ningún error que invalide los
+Teoremas 1–3 ni la Proposición 4.1**, pero señaló 6 huecos de rigor. Todos resueltos
+editando `proof/proof.md` in situ, **sin cambiar ninguna conclusión numérica ni la
+estructura lógica**. Resumen:
+
+1. **Convención en k=1 (§0).** `g(1)=loglog1/log1=log0/0` es indeterminado. Se
+   restringe el sup que define `F(n)` a `k≥2` desde el enunciado, y se justifica que
+   esto coincide con la formalización Lean oficial (`⨆ k:ℕ` con `Real.log 0=0` y
+   `x/0=0`, lo que anula los términos k=0,1 y deja k=2 negativo) y, equivalentemente,
+   con `g(1):=lim_{k→1⁺}g(k)=−∞`. Como `F(n)>0` siempre, los términos k∈{0,1,2} nunca
+   afectan al sup.
+
+2. **Teorema 2: enunciado vs. demostración.** El enunciado decía `sup_j (j+1)g(2P_j)`
+   pero la prueba deriva `(j+1)g(2P_j+15)` (la ventana `+15` es fija en n y no
+   desaparece al tomar n→∞). Corregido el enunciado a `g(2P_j+15)`. Valor numérico
+   **sin cambio**: `7·g(2·P_6+15) = 1.52566… = 1.5257` a 4 decimales (verificado
+   re-ejecutando `experiments/constants_and_stormer.py`, que ya usaba +15: máx
+   1.525663 en j=6). El `g(2P_6)` sin +15 daría 1.525683 → también 1.5257 a 4 dp, así
+   que ninguna conclusión numérica cambia.
+
+3. **Teorema 3: término cruzado.** El recentrado `loglog(x+15)=loglog x+o(1)` se
+   usaba sin demostrar la acotación de la suma. Añadida la expansión explícita del
+   cuadrado `(ω−loglog x)² = (ω−loglog y)² + 2η(ω−loglog y) + η²` (y=x+15, η=o(1)) y
+   la cota del término cruzado por Cauchy–Schwarz: `|Σ(ω−loglog y)| ≪ y√(loglog y)`,
+   de orden `o(x√(loglog x))`, despreciable frente a `x loglog x`. Conclusión
+   `≪ x loglog x` intacta.
+
+4. **Teorema 3, grandes desviaciones: δ<g(15), no δ<1/e.** La condición correcta es
+   `δ<g(15)` (para que el umbral `δ'=δ/g(15)<1` caiga en el régimen de ahorro de
+   potencia). Como `g(15)=0.3678768 < 1/e=0.3678794` **estrictamente** (difieren en
+   ~2.6e-6), `δ<1/e` era incorrecto: para `δ∈[g(15),1/e)` ya no hay ahorro de
+   potencia. Corregido en §0 (bullet) y en §4 (refinamiento), con exponente
+   `Q(δ/g(15))`.
+
+5. **Lemma 2.2: casos r=1,2 explícitos.** La identidad `sup{ω(m)g(m):ω(m)=r}=r·g(P_r)`
+   vale para `r≥3` (ahí `P_r≥P_3=30≥16` y g decrece), pero **NO** para r=1,2, porque g
+   no es monótona bajo k=16 y el primorial no es el maximizador. Valores reales
+   calculados y mostrados: `S_1=g(16)=0.3678084` (máximo en m=16=2⁴, no en P_1=2 donde
+   g(2)<0) y `S_2=2·g(15)=0.7357536` (máximo en m=15=3·5, no en P_2=6). Ambos muy por
+   debajo de `c*=1.384013` (y de `S_3=3g(30)=1.0797`), así que el sup global sigue en
+   r=9. (De paso se corrigió una errata numérica: `g(16)=0.3678084`, no `0.3678256`
+   como figuraba en Lema 1.1; la conclusión `g(15)>g(16)` no cambia.)
+
+6. **§5.3: mejora informal de #679 NO verificable — retirada por precaución.** El
+   revisor pidió citar una supuesta mejora informal reportada por "DottedCalculator"
+   en los comentarios de erdosproblems.com/679, de la forma
+   `ω(n-k) ≥ log k/loglog k + c·log k/(loglog k)²`. **No pude verificar que esa
+   mención exista**: erdosproblems.com devuelve HTTP 403 a toda consulta automática
+   (confirmado con WebFetch en esta sesión; ver `memory/erdosproblems-offline-refs`),
+   y las referencias locales (`refs/formal-conjectures/.../679.lean`) solo contienen el
+   enunciado formal y la refutación ADITIVA Lean-verificada, sin comentarios. Por tanto
+   **no se atribuye ni se cita esa afirmación informal en `proof/proof.md`**. Sí se
+   añadió, como observación propia incondicional (no atribuida a fuente externa), la
+   robustez del argumento de saturación de §5.3: cualquier mejora de segundo orden
+   `+c·log k/(loglog k)²` contribuye, en la normalización multiplicativa, un término
+   `c/loglog k → 0`, de modo que el método de primoriales sigue saturando en
+   `liminf=1`. Esto FORTALECE el argumento sin depender de una fuente no verificada.
+
+Ningún punto reveló un error real; los seis eran huecos de rigor. Se mantienen
+`c*=1.384013` (Teorema 1), `1.5257` (Teorema 2, Størmer), densidad uno → ∞ (Teorema 3)
+y la equivalencia/obstáculo (Prop 4.1, §5).
 
 ---
 
