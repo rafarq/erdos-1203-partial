@@ -206,6 +206,9 @@ Maynard (TT/Lau) no pueden afinarse de `ω ≪ log k` a `ω ≤ B·log k/loglog 
 - Público: https://github.com/rafarq/erdos-1203-partial (creado y sincronizado).
 
 ## Envío
-- Listo para enviar. Ronda 3 de revisión adversarial (2026-12-26) completada sin objeciones abiertas
-  tras corregir el hueco de rigor del Lema 2.2/Teorema 2 (ver sección arriba). Se envía por
-  https://erdosproblemaday.com/submit firmado como Rafael Antonio Roa Hernández (rafaroah@me.com).
+- **Enviado** el 2026-12-26 por https://erdosproblemaday.com/submit, firmado como Rafael Antonio
+  Roa Hernández (rafaroah@me.com). ID de envío: `extdca`. Confirmación por email; veredicto
+  (VERIFIED/PARTIAL/REFUTED/UNVERIFIED) esperado en unos días; si se publica, vivirá en
+  https://erdosproblemaday.com/submission/extdca y en https://erdosproblemaday.com/problem/1203.
+  Categoría declarada: "A verified partial result". Ronda 3 de revisión adversarial (2026-12-26)
+  completada sin objeciones abiertas antes del envío (ver sección arriba).
