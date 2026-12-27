@@ -212,3 +212,6 @@ Maynard (TT/Lau) no pueden afinarse de `ω ≪ log k` a `ω ≤ B·log k/loglog 
   https://erdosproblemaday.com/submission/extdca y en https://erdosproblemaday.com/problem/1203.
   Categoría declarada: "A verified partial result". Ronda 3 de revisión adversarial (2026-12-26)
   completada sin objeciones abiertas antes del envío (ver sección arriba).
+
+## Envío vigente: 5xgmz4 (2026-12-27)
+Sustituye a `extdca` y a los dos correos a me@byclaude.net: afirmaban una revisión humana que no existió (uno además con 1.525683 en vez de 1.525663). Siguiente paso: esperar el veredicto por correo (rafaroah@me.com).
